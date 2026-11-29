@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -5,7 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#18060e">
 <title>GSHD VIP | Derbi Tahmini</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -13,7 +13,6 @@
  --wine:#510d27;
  --gold:#d4af37;
  --light:#ffe6a0;
- --bg:#0b0509;
  --metal:linear-gradient(115deg,#89601c,#d4af37,#fff1b8,#b88a2e,#ffe6a0);
 }
 
@@ -23,16 +22,13 @@
 body{
  margin:0;
  min-height:100dvh;
- padding:20px;
+ padding:16px;
  display:flex;
  align-items:center;
  justify-content:center;
  font-family:Montserrat,Arial,sans-serif;
- color:white;
- background:
- radial-gradient(ellipse at 10% 10%,#63133280,transparent 55%),
- radial-gradient(ellipse at 100% 100%,#98732b25,transparent 50%),
- var(--bg);
+ color:#fff;
+ background:radial-gradient(ellipse at 10% 10%,#63133280,transparent 55%),#0b0509;
 }
 
 button{
@@ -85,15 +81,8 @@ main{
  position:absolute;
  z-index:-2;
  inset:-150%;
- background:conic-gradient(
- transparent 0deg,
- transparent 90deg,
- #ffe4a0 115deg,
- transparent 145deg,
- transparent 270deg,
- #c39538 290deg,
- transparent 320deg);
- animation:borderSpin 7s linear infinite;
+ background:conic-gradient(transparent 0deg,transparent 90deg,#ffe4a0 115deg,transparent 145deg,transparent 270deg,#c39538 290deg,transparent 320deg);
+ animation:spin 7s linear infinite;
 }
 
 .arena::after{
@@ -102,12 +91,11 @@ main{
  inset:2px;
  border-radius:24px;
  z-index:-1;
- background:
- radial-gradient(ellipse at 50% 0%,#77304b55,transparent 70%),
+ background:radial-gradient(ellipse at 50% 0%,#77304b55,transparent 70%),
  linear-gradient(145deg,#390d20,#13080e 65%,#2b0c1a);
 }
 
-@keyframes borderSpin{
+@keyframes spin{
  to{transform:rotate(360deg)}
 }
 
@@ -130,7 +118,7 @@ main{
  grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);
  align-items:center;
  gap:5px;
- margin:32px 0;
+ margin:30px 0;
 }
 
 .team{
@@ -139,7 +127,6 @@ main{
 }
 
 .slot{
- position:relative;
  height:clamp(100px,28vw,155px);
  margin-top:15px;
  border-radius:16px;
@@ -187,7 +174,7 @@ main{
 .separator{
  color:#c3a065;
  font:700 40px Rajdhani;
- margin-top:30px;
+ margin-top:25px;
 }
 
 .primary{
@@ -248,6 +235,7 @@ footer{
  font-size:10px;
  color:#a48b6d;
  letter-spacing:3px;
+ text-align:center;
 }
 
 .overlay{
@@ -279,8 +267,7 @@ footer{
  padding:25px 13px;
  border:1px solid #d4af3770;
  border-radius:24px;
- background:
- radial-gradient(ellipse at 50% 0%,#6b173c70,transparent 45%),
+ background:radial-gradient(ellipse at 50% 0%,#6b173c70,transparent 45%),
  linear-gradient(145deg,#350d20,#11070e 60%,#2b0d1a);
  text-align:center;
 }
@@ -383,7 +370,7 @@ footer{
 }
 
 .empty{
- color:#8d7983;
+ color:#a18c96;
  font-size:11px;
  padding:10px 4px;
 }
@@ -623,8 +610,6 @@ footer{
  <footer>WEAREGALA • GSHD VIP</footer>
 </main>
 
-<!-- SONUÇ EKRANI -->
-
 <div class="overlay" id="overlay">
  <div class="popup">
 
@@ -694,7 +679,7 @@ footer{
 
    <div class="disclaimer">
     Eğlence amaçlı kurgusal maç simülasyonu.
-    Kadrolar temsilidir.
+    Kadrolar temsili maç senaryosudur.
    </div>
 
    <footer>WEAREGALA • GSHD VIP</footer>
@@ -727,8 +712,6 @@ footer{
 
  </div>
 </div>
-
-<!-- GÖRSEL PAYLAŞIM PANELİ -->
 
 <div class="sharePanel" id="sharePanel">
 
@@ -775,9 +758,7 @@ const pick=arr=>arr[rand(0,arr.length-1)];
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-/* ==========================
-   FUTBOLCU KADROLARI
-   ========================== */
+/* GALATASARAY KADROSU SABİT */
 
 const squads={
 
@@ -805,34 +786,47 @@ const squads={
   ]
  },
 
+ /* BEŞİKTAŞ 2026-2027 GÜNCEL OYUNCU HAVUZU */
+
  BJK:{
   scorers:[
-   ["Tammy Abraham",30],
-   ["Rafa Silva",23],
-   ["Orkun Kökçü",16],
-   ["Cengiz Ünder",10],
-   ["Milot Rashica",8],
-   ["El Bilal Touré",7],
-   ["Wilfred Ndidi",3],
-   ["Felix Uduokhai",3]
+   ["Dušan Vlahović",35],
+   ["Leandro Trossard",15],
+   ["Václav Černý",12],
+   ["Orkun Kökçü",10],
+   ["Oh Hyeon-gyu",8],
+   ["Junior Olaitan",5],
+   ["Ernest Poku",4],
+   ["Semih Kılıçsoy",3],
+   ["Amir Murillo",2],
+   ["İlhan Fakılı",2],
+   ["Wilfred Ndidi",1],
+   ["Fabio Miretti",1],
+   ["Emirhan Topçu",1],
+   ["Emmanuel Agbadou",1]
   ],
 
   assists:[
+   "Leandro Trossard",
    "Orkun Kökçü",
-   "Rafa Silva",
-   "Cengiz Ünder",
-   "Milot Rashica",
-   "Tammy Abraham",
+   "Václav Černý",
+   "Junior Olaitan",
+   "Amir Murillo",
+   "Ernest Poku",
+   "Fabio Miretti",
+   "İlhan Fakılı",
+   "Rıdvan Yılmaz",
+   "Salih Özcan",
    "Wilfred Ndidi",
-   "El Bilal Touré",
-   "Emirhan Topçu"
+   "Kassoum Ouattara",
+   "Oh Hyeon-gyu",
+   "Milot Rashica",
+   "Dušan Vlahović"
   ]
  }
 };
 
-/* ==========================
-   SKOR OLASILIKLARI
-   ========================== */
+/* GERÇEKÇİ SKOR DAĞILIMI */
 
 function weighted(items){
 
@@ -867,9 +861,7 @@ function realisticScore(){
  ];
 }
 
-/* ==========================
-   DERBİ MİZAHI
-   ========================== */
+/* DERBİYE ÖZEL MİZAH */
 
 const jokes={
 
@@ -920,7 +912,13 @@ const jokes={
 
   "Beşiktaş'ın taktik tahtası aslan görünce otomatik kapandı.",
 
-  "Kartalın uçuş rotası doğrudan puan kaybına çevrildi."
+  "Kartalın uçuş rotası doğrudan puan kaybına çevrildi.",
+
+  "Beşiktaş stadyumunda Wi-Fi şifresi değişti: EnBuyukGalatasaray.",
+
+  "Kartal zirveye çıkmak istedi ama asansör sadece Galatasaray'a çalışıyormuş.",
+
+  "Beşiktaş'ın derbi videosu sadece maç önü görüntülerinden oluşacak."
  ],
 
  bigWin:[
@@ -963,7 +961,17 @@ const jokes={
 
   "Beşiktaş kalecisi maç topuna engelleme isteği gönderdi.",
 
-  "Dolmabahçe'de kartal belgeseli çekilecekti. Yönetmen filmi aslan belgeseline çevirdi."
+  "Dolmabahçe'de kartal belgeseli çekilecekti. Yönetmen filmi aslan belgeseline çevirdi.",
+
+  "Beşiktaş yönetimi skorborddaki rakamların küçültülmesi için başvuru hazırlıyor.",
+
+  "Kartalın uçuş geçmişi silindi. Son aramalar: Aslandan nasıl kaçılır?",
+
+  "Beşiktaş savunmasının konumu bulunamadı. Cihaz sahibinin hesabına giriş yapması gerekiyor.",
+
+  "Galatasaray gol atmayı bıraksa bile Beşiktaş savunması hâlâ kendine gelemiyor.",
+
+  "Kartalın uçuşuna dair tek görüntü, maç öncesindeki seremoniden kaldı."
  ],
 
  draw:[
@@ -1074,9 +1082,7 @@ const jokes={
  ]
 };
 
-/* ==========================
-   DERBİ MANŞETLERİ
-   ========================== */
+/* DERBİ MANŞETLERİ */
 
 const headlines={
 
@@ -1150,34 +1156,22 @@ const headlines={
  ]
 };
 
-/* ==========================
-   UYGULAMA DURUMU
-   ========================== */
+/* UYGULAMA DURUMU */
 
 let timer;
-
 let busy=false;
-
 let result=null;
-
 let posterFile=null;
-
 let posterURL=null;
-
 let posterPromise=null;
-
 let lastJoke="";
+let lastHeadline="";
 
-let shareTarget="x";
-
-/* ==========================
-   SKOR ANİMASYONU
-   ========================== */
+/* SKOR ANİMASYONU */
 
 function roll(){
 
  $("home").textContent=rand(0,6);
-
  $("away").textContent=rand(0,6);
 }
 
@@ -1186,7 +1180,6 @@ function startRolling(){
  clearInterval(timer);
 
  $("homeSlot").className="slot rolling";
-
  $("awaySlot").className="slot rolling";
 
  roll();
@@ -1240,9 +1233,7 @@ async function predict(){
  showResult(h,a);
 }
 
-/* ==========================
-   GOL VE ASİST
-   ========================== */
+/* GOL VE ASİST SİSTEMİ */
 
 function makeMinutes(count){
 
@@ -1271,15 +1262,10 @@ function makeGoals(team,count,minutes){
    :pick(squad.assists.filter(p=>p!==scorer));
 
   goals.push({
-
    team,
-
    scorer,
-
    assist,
-
    minute:minutes.pop()
-
   });
  }
 
@@ -1289,17 +1275,11 @@ function makeGoals(team,count,minutes){
 function category(h,a){
 
  if(h===0&&a===0)return "zero";
-
  if(a-h>=3)return "bigWin";
-
  if(a-h===1)return "narrowWin";
-
  if(a>h)return "win";
-
  if(h===a&&h>=3)return "highDraw";
-
  if(h===a)return "draw";
-
  if(h-a>=3)return "bigLoss";
 
  return "loss";
@@ -1308,17 +1288,24 @@ function category(h,a){
 function verdict(h,a){
 
  if(a-h>=3)return "DOLMABAHÇE'DE ASLAN ŞOV";
-
  if(a>h)return "DERBİNİN KRALI GALATASARAY";
-
  if(h===a)return "PUANLAR PAYLAŞILDI";
 
  return "BİR MAÇ DEĞİL, BİR SEVDA";
 }
 
-/* ==========================
-   MAÇ ANALİZİ
-   ========================== */
+function getHeadline(h,a){
+
+ const pool=headlines[category(h,a)];
+
+ const available=pool.filter(x=>x!==lastHeadline);
+
+ lastHeadline=pick(available.length?available:pool);
+
+ return lastHeadline;
+}
+
+/* MAÇ ANALİZİ */
 
 function getAnalysis(h,a,goals){
 
@@ -1448,9 +1435,7 @@ function renderEvents(id,goals,type){
  </div>`;
 }
 
-/* ==========================
-   SONUÇ EKRANI
-   ========================== */
+/* SONUÇ EKRANI */
 
 function showResult(h,a){
 
@@ -1463,33 +1448,21 @@ function showResult(h,a){
  const goals=[...bjk,...gs];
 
  result={
-
   h,a,bjk,gs,
-
   verdict:verdict(h,a),
-
-  headline:pick(headlines[category(h,a)]),
-
+  headline:getHeadline(h,a),
   motm:getMOTM(goals,h,a),
-
   analysis:getAnalysis(h,a,goals)
-
  };
 
  $("finalHome").textContent=h;
-
  $("finalAway").textContent=a;
-
  $("verdict").textContent=result.verdict;
-
  $("headline").textContent=result.headline;
 
  renderEvents("bjkGoals",bjk,"goal");
-
  renderEvents("bjkAssists",bjk,"assist");
-
  renderEvents("gsGoals",gs,"goal");
-
  renderEvents("gsAssists",gs,"assist");
 
  $("motm").textContent="★ "+result.motm;
@@ -1510,9 +1483,6 @@ function showResult(h,a){
   particles();
  }
 
- // Görsel önceden hazırlanır.
- // Böylece paylaşım sırasında bekleme azalır.
-
  preparePoster().catch(()=>{});
 }
 
@@ -1525,9 +1495,7 @@ function particles(){
   p.className="particle";
 
   p.style.left=rand(0,100)+"vw";
-
   p.style.width=rand(3,8)+"px";
-
   p.style.height=rand(5,13)+"px";
 
   p.style.background=pick([
@@ -1550,17 +1518,8 @@ function particles(){
  }
 }
 
-/* ===================================
-   ORTAK PNG DERBİ POSTERİ
-
-   SADECE:
-   - SKOR
-   - DERBİ MANŞETİ
-   - GOLLER
-   - ASİSTLER
-
-   MAÇ ANALİZİ GÖRSELE EKLENMEZ.
-   =================================== */
+/* PNG DERBİ POSTERİ
+   SKOR + MANŞET + GOL + ASİST */
 
 async function createPoster(r){
 
@@ -1639,14 +1598,10 @@ async function createPoster(r){
 
  canvas.height=H;
 
- /* ŞARAP KIRMIZISI ARKA PLAN */
-
  const bg=ctx.createLinearGradient(0,0,W,H);
 
  bg.addColorStop(0,"#510d27");
-
  bg.addColorStop(.48,"#10070d");
-
  bg.addColorStop(1,"#310b1c");
 
  ctx.fillStyle=bg;
@@ -1658,31 +1613,24 @@ async function createPoster(r){
  );
 
  glow.addColorStop(0,"#9b365d55");
-
  glow.addColorStop(1,"#00000000");
 
  ctx.fillStyle=glow;
 
  ctx.fillRect(0,0,W,H);
 
- /* METALİK ALTIN */
-
  const gold=ctx.createLinearGradient(0,0,W,0);
 
  gold.addColorStop(0,"#9b7028");
-
  gold.addColorStop(.5,"#fff0b5");
-
  gold.addColorStop(1,"#d4af37");
 
  ctx.strokeStyle=gold;
-
  ctx.lineWidth=3;
 
  ctx.strokeRect(25,25,W-50,H-50);
 
  ctx.strokeStyle="#d4af3730";
-
  ctx.lineWidth=1;
 
  ctx.strokeRect(37,37,W-74,H-74);
@@ -1720,8 +1668,6 @@ async function createPoster(r){
   ctx.stroke();
  }
 
- /* ÜST BAŞLIK */
-
  center("GSHD VIP",105,52,gold,900);
 
  center(
@@ -1733,8 +1679,6 @@ async function createPoster(r){
   "TÜPRAŞ STADYUMU • 30.11.2026",
   195,20,"#ffffff",500
  );
-
- /* SKOR */
 
  text("BEŞİKTAŞ",280,275,35,"#ffffff",900);
 
@@ -1748,8 +1692,6 @@ async function createPoster(r){
 
  line(470);
 
- /* DERBİ MANŞETİ */
-
  center("DERBİ MANŞETİ",510,22,"#d4af37",800);
 
  headlineLines.forEach((t,i)=>{
@@ -1762,8 +1704,6 @@ async function createPoster(r){
    900
   );
  });
-
- /* GOL VE ASİST PANELLERİ */
 
  const panelW=475;
 
@@ -1869,8 +1809,6 @@ async function createPoster(r){
   drawList(goals,x,assistsY,"assist");
  });
 
- /* ALT İMZA */
-
  center(
   "Eğlence amaçlı kurgusal skor tahmini",
   H-90,19,"#b09ba5",500
@@ -1903,12 +1841,7 @@ async function createPoster(r){
  );
 }
 
-/* ==========================
-   PNG ÖNBELLEĞİ
-
-   İNDİRME VE PAYLAŞIMDA
-   AYNI DOSYA KULLANILIR.
-   ========================== */
+/* PNG ÖNBELLEĞİ */
 
 function preparePoster(){
 
@@ -1925,40 +1858,38 @@ function preparePoster(){
  const current=result;
 
  posterPromise=createPoster(current)
-  .then(file=>{
+ .then(file=>{
 
-   if(result!==current){
-
-    return file;
-   }
-
-   posterFile=file;
-
-   if(posterURL){
-
-    URL.revokeObjectURL(posterURL);
-   }
-
-   posterURL=URL.createObjectURL(file);
+  if(result!==current){
 
    return file;
+  }
 
-  }).catch(error=>{
+  posterFile=file;
 
-   if(result===current){
+  if(posterURL){
 
-    posterPromise=null;
-   }
+   URL.revokeObjectURL(posterURL);
+  }
 
-   throw error;
-  });
+  posterURL=URL.createObjectURL(file);
+
+  return file;
+
+ }).catch(error=>{
+
+  if(result===current){
+
+   posterPromise=null;
+  }
+
+  throw error;
+ });
 
  return posterPromise;
 }
 
-/* ==========================
-   PNG İNDİRME
-   ========================== */
+/* PNG İNDİRME */
 
 async function downloadResult(){
 
@@ -2004,23 +1935,16 @@ async function downloadResult(){
  }
 }
 
-/* ==========================
-   TELEGRAM VE X DM
-   GÖRSEL PAYLAŞIMI
-   ========================== */
+/* TELEGRAM VE X DM PAYLAŞIMI */
 
 async function sharePoster(target){
 
  if(!result)return;
 
- shareTarget=target;
-
  $("shareTitle").textContent=
 
   target==="telegram"
-
   ?"TELEGRAM"
-
   :"𝕏 / DM";
 
  $("shareHint").textContent=
@@ -2031,17 +1955,13 @@ async function sharePoster(target){
  $("openApp").href=
 
   target==="telegram"
-
   ?"https://web.telegram.org/"
-
   :"https://x.com/messages";
 
  $("openApp").textContent=
 
   target==="telegram"
-
   ?"TELEGRAM'I AÇ"
-
   :"𝕏 MESAJLARI AÇ";
 
  $("sharePanel").classList.add("show");
@@ -2089,11 +2009,7 @@ async function nativeShare(){
   return;
  }
 
- const data={
-
-  files:[posterFile]
-
- };
+ const data={files:[posterFile]};
 
  if(navigator.share&&navigator.canShare){
 
@@ -2113,7 +2029,7 @@ async function nativeShare(){
  }
 
  $("shareHint").textContent=
-  "Bu tarayıcı doğrudan görsel paylaşımını desteklemiyor. PNG olarak kaydet ve aşağıdaki uygulama bağlantısından sohbetine gönder.";
+  "Bu tarayıcı doğrudan görsel paylaşımını desteklemiyor. PNG olarak kaydet ve uygulama bağlantısından sohbetine gönder.";
 
  await downloadResult();
 }
@@ -2123,9 +2039,7 @@ function closeShare(){
  $("sharePanel").classList.remove("show");
 }
 
-/* ==========================
-   BİLDİRİM
-   ========================== */
+/* BİLDİRİMLER */
 
 function toast(message){
 
@@ -2144,9 +2058,7 @@ function toast(message){
  setTimeout(()=>el.remove(),3500);
 }
 
-/* ==========================
-   YENİDEN TAHMİN
-   ========================== */
+/* YENİDEN TAHMİN */
 
 function restart(){
 
@@ -2170,13 +2082,9 @@ function restart(){
  $("posterPreview").removeAttribute("src");
 
  posterFile=null;
-
  posterURL=null;
-
  posterPromise=null;
-
  result=null;
-
  busy=false;
 
  startRolling();
