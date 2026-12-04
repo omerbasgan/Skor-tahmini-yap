@@ -1,566 +1,458 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#18060e">
-<title>GSHD VIP | Derbi Tahmini</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#180006">
+<title>GSHD KAHİN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root{
- --wine:#510d27;
- --gold:#d4af37;
- --light:#ffe6a0;
- --metal:linear-gradient(115deg,#89601c,#d4af37,#fff1b8,#b88a2e,#ffe6a0);
-}
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-
-body{
+*{
  margin:0;
- min-height:100dvh;
- padding:16px;
+ padding:0;
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+:root{
+ --gold:#ffd36b;
+ --red:#d00030;
+ --muted:#d0bfc3;
+}
+body{
+ min-height:100vh;
+ font-family:Montserrat,Arial,sans-serif;
+ color:white;
+ background:
+ radial-gradient(ellipse at 50% 0%,#650019,transparent 45%),
+ radial-gradient(ellipse at 100% 80%,#352400,transparent 45%),
+ #080406;
+ overflow-x:hidden;
+}
+.wrap{
+ width:min(850px,94%);
+ margin:auto;
+ padding:20px 0 35px;
+}
+header{
+ text-align:center;
+ padding:10px;
+ font-size:26px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+header span{color:var(--gold)}
+.stars{
+ text-align:center;
+ color:var(--gold);
+ letter-spacing:6px;
+ font-size:16px;
+}
+.oracle{
+ text-align:center;
+ padding:18px 0 22px;
+}
+.avatar{
+ width:180px;
+ height:180px;
+ margin:auto;
+ position:relative;
+ display:grid;
+ place-items:center;
+}
+.ring{
+ position:absolute;
+ inset:0;
+ border-radius:50%;
+ border:2px solid #d4af37;
+ box-shadow:0 0 40px #ffb90040;
+}
+.ring:after{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:1px dashed #ffda8280;
+ border-radius:50%;
+ animation:rotate 18s linear infinite;
+}
+.avatar svg{
+ width:155px;
+ z-index:2;
+ animation:float 3s ease-in-out infinite;
+ filter:drop-shadow(0 0 12px #ffb00060);
+}
+.eye{
+ animation:eyes 1s infinite alternate;
+}
+@keyframes eyes{
+ to{filter:drop-shadow(0 0 8px gold);opacity:.5}
+}
+@keyframes rotate{
+ to{transform:rotate(360deg)}
+}
+@keyframes float{
+ 50%{transform:translateY(-7px)}
+}
+@keyframes reveal{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.oracle h1{
+ margin-top:16px;
+ font-size:23px;
+ font-weight:900;
+ color:var(--gold);
+}
+.oracle p{
+ font-size:12px;
+ color:var(--muted);
+ margin-top:9px;
+ line-height:1.8;
+}
+.panel{
+ background:linear-gradient(145deg,#290710,#100b0d);
+ border:1px solid #d4af3760;
+ border-radius:23px;
+ padding:22px 15px;
+ box-shadow:0 20px 60px #0007;
+ position:relative;
+}
+.league{
+ text-align:center;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2px;
+ font-weight:800;
+}
+.date{
+ text-align:center;
+ margin:12px 0 25px;
+ font-size:12px;
+ font-weight:700;
+ line-height:1.9;
+}
+.date span{color:var(--gold)}
+.match{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ gap:8px;
+ align-items:center;
+}
+.team{
+ text-align:center;
+ min-width:0;
+}
+.team h2{
+ font-size:clamp(10px,3vw,19px);
+ font-weight:900;
+ overflow-wrap:anywhere;
+}
+.team.home h2{
+ color:#ffd36b;
+ text-shadow:0 0 20px #ff003c80;
+}
+.team.away h2{
+ color:#9fe6ff;
+ text-shadow:0 0 20px #00b8ff60;
+}
+.team small{
+ display:block;
+ font-size:9px;
+ color:var(--muted);
+ margin-top:8px;
+}
+.score{
  display:flex;
+ gap:5px;
  align-items:center;
  justify-content:center;
- font-family:Montserrat,Arial,sans-serif;
- color:#fff;
- background:radial-gradient(ellipse at 10% 10%,#63133280,transparent 55%),#0b0509;
 }
-
+.digit{
+ width:clamp(36px,10vw,72px);
+ height:clamp(60px,15vw,95px);
+ display:grid;
+ place-items:center;
+ font-family:Orbitron,Arial,sans-serif;
+ font-size:clamp(30px,8vw,60px);
+ font-weight:900;
+ border-radius:13px;
+ color:#ffe3a0;
+ background:linear-gradient(#2b200e,#080606);
+ border:1px solid #e8ba5360;
+ text-shadow:0 0 20px #ffbf0050;
+}
+.colon{
+ color:var(--gold);
+ font-size:22px;
+}
+.rolling .digit{
+ animation:pulse .15s infinite alternate;
+}
+@keyframes pulse{
+ to{filter:blur(1px);transform:scale(.96)}
+}
+.status{
+ text-align:center;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:1px;
+ font-weight:800;
+ margin:25px 0 16px;
+}
 button{
  font-family:inherit;
  cursor:pointer;
- -webkit-tap-highlight-color:transparent;
+ border:0;
 }
-
-button:active{transform:scale(.97)}
-button:disabled{opacity:.6}
-
-main{
- width:100%;
- max-width:700px;
- text-align:center;
+button:focus-visible{
+ outline:3px solid white;
+ outline-offset:3px;
 }
-
-.gold{
- background:var(--metal);
- background-clip:text;
- -webkit-background-clip:text;
- color:transparent;
+button:disabled{
+ opacity:.5;
+ cursor:wait;
 }
-
-.brand{
- font-size:32px;
- font-weight:900;
- letter-spacing:6px;
-}
-
-.league{
- font-size:10px;
- letter-spacing:5px;
- color:#c6a875;
- margin:10px 0 28px;
-}
-
-.arena{
- position:relative;
- isolation:isolate;
- padding:30px 16px;
- border-radius:26px;
- overflow:hidden;
- box-shadow:0 30px 90px #000a;
- border:1px solid #b98d4355;
-}
-
-.arena::before{
- content:"";
- position:absolute;
- z-index:-2;
- inset:-150%;
- background:conic-gradient(transparent 0deg,transparent 90deg,#ffe4a0 115deg,transparent 145deg,transparent 270deg,#c39538 290deg,transparent 320deg);
- animation:spin 7s linear infinite;
-}
-
-.arena::after{
- content:"";
- position:absolute;
- inset:2px;
- border-radius:24px;
- z-index:-1;
- background:radial-gradient(ellipse at 50% 0%,#77304b55,transparent 70%),
- linear-gradient(145deg,#390d20,#13080e 65%,#2b0c1a);
-}
-
-@keyframes spin{
- to{transform:rotate(360deg)}
-}
-
-.stadium{
- font-size:11px;
- font-weight:700;
- color:var(--gold);
- letter-spacing:4px;
-}
-
-.date{
- font-size:10px;
- color:#b8a5ad;
- letter-spacing:2px;
- margin-top:9px;
-}
-
-.match,.finalScore{
- display:grid;
- grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);
- align-items:center;
- gap:5px;
- margin:30px 0;
-}
-
-.team{
- font-size:clamp(12px,3.5vw,22px);
- font-weight:900;
-}
-
-.slot{
- height:clamp(100px,28vw,155px);
- margin-top:15px;
- border-radius:16px;
- overflow:hidden;
- background:linear-gradient(#080307,#240d19,#080307);
- border:1px solid #d4af3738;
- box-shadow:inset 0 0 30px #0008;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-
-.number{
- font:700 clamp(85px,25vw,145px)/1 Rajdhani,Arial,sans-serif;
- font-variant-numeric:tabular-nums;
- color:var(--light);
- text-shadow:0 0 35px #d4af3750;
-}
-
-.bjk .number{
- color:white;
- text-shadow:0 0 25px #ffffff30;
-}
-
-.rolling .number{
- animation:slotMove .09s linear infinite;
- filter:blur(.6px);
-}
-
-@keyframes slotMove{
- from{transform:translateY(-13px);opacity:.65}
- to{transform:translateY(13px);opacity:1}
-}
-
-.locked .number{
- animation:lock .65s cubic-bezier(.16,1,.3,1);
-}
-
-@keyframes lock{
- 0%{transform:scale(1.45);filter:brightness(3)}
- 50%{transform:scale(.94)}
- 100%{transform:scale(1)}
-}
-
-.separator{
- color:#c3a065;
- font:700 40px Rajdhani;
- margin-top:25px;
-}
-
-.primary{
- position:relative;
- overflow:hidden;
- width:100%;
- border:1px solid #ffe6a0;
- border-radius:13px;
- padding:18px 10px;
- background:var(--metal);
- background-size:200%;
- color:#270b16;
- font-weight:900;
- font-size:13px;
- letter-spacing:2px;
- box-shadow:0 8px 35px #d4af3725;
- animation:metalMove 5s linear infinite;
-}
-
-@keyframes metalMove{
- to{background-position:200%}
-}
-
-.primary::after{
- content:"";
- position:absolute;
- top:0;
- bottom:0;
- width:40%;
- left:-60%;
- background:linear-gradient(90deg,transparent,#fff9,transparent);
- transform:skewX(-25deg);
- animation:sweep 3s infinite;
-}
-
-@keyframes sweep{
- 65%,100%{left:140%}
-}
-
-.progress{
- height:3px;
- margin-top:18px;
- border-radius:5px;
- background:#ffffff0b;
- overflow:hidden;
-}
-
-.progress span{
+.predict{
  display:block;
- height:100%;
- width:0;
- background:var(--metal);
- transition:width .1s linear;
-}
-
-footer{
- margin-top:24px;
- font-size:10px;
- color:#a48b6d;
- letter-spacing:3px;
- text-align:center;
-}
-
-.overlay{
- display:none;
- position:fixed;
- inset:0;
- z-index:100;
- background:#080306ed;
- backdrop-filter:blur(18px);
- padding:16px;
- overflow-y:auto;
-}
-
-.overlay.show{display:block}
-
-.popup{
- width:100%;
- max-width:680px;
- margin:10px auto;
- animation:popupIn .8s cubic-bezier(.16,1,.3,1);
-}
-
-@keyframes popupIn{
- from{opacity:0;transform:translateY(65px) scale(.82)}
- to{opacity:1;transform:none}
-}
-
-.result{
- padding:25px 13px;
- border:1px solid #d4af3770;
- border-radius:24px;
- background:radial-gradient(ellipse at 50% 0%,#6b173c70,transparent 45%),
- linear-gradient(145deg,#350d20,#11070e 60%,#2b0d1a);
- text-align:center;
-}
-
-.resultBrand{
- font-size:23px;
+ width:min(100%,450px);
+ margin:auto;
+ border-radius:14px;
+ padding:18px 8px;
+ background:linear-gradient(110deg,#aa6a10,#ffdc80,#c18c28,#ffe9a7);
+ color:#381000;
+ font-size:16px;
  font-weight:900;
- letter-spacing:5px;
+ letter-spacing:2px;
+ box-shadow:0 5px 30px #ffb60035;
 }
-
-.subtitle{
- margin-top:8px;
- font-size:9px;
- color:#bca17e;
- letter-spacing:3px;
+.predict:active{transform:scale(.98)}
+.result{
+ display:none;
+ margin-top:17px;
 }
-
-.finalScore{
- margin:24px 0 10px;
+.result.show{
+ display:block;
+ animation:reveal .7s both;
 }
-
-.finalScore .number{
- font-size:clamp(80px,22vw,125px);
- animation:scoreReveal .9s .15s both;
+.result-title{
+ text-align:center;
+ color:var(--gold);
+ font-size:21px;
+ font-weight:900;
+ margin-bottom:16px;
 }
-
-@keyframes scoreReveal{
- from{opacity:0;transform:scale(2);filter:blur(10px)}
- to{opacity:1;transform:scale(1);filter:blur(0)}
+.final-score{
+ text-align:center;
+ padding:15px 5px;
+ border-radius:15px;
+ background:#ffffff06;
+ border:1px solid #ffffff15;
+ margin-bottom:16px;
 }
-
-.verdict{
- margin:10px 0 20px;
- padding:14px 5px;
- border-block:1px solid #d4af3730;
+.final-score small{
+ display:block;
+ font-size:12px;
+ font-weight:800;
+}
+.final-score b{
+ display:block;
+ font-family:Orbitron,Arial,sans-serif;
+ font-size:48px;
+ color:var(--gold);
+ margin:10px 0;
+}
+.comment{
+ padding:15px;
+ background:#ffd36b08;
+ border:1px solid #ffd36b30;
+ border-radius:14px;
+ font-size:13px;
+ line-height:1.9;
+}
+.comment strong{
+ display:block;
+ color:var(--gold);
+ margin-top:12px;
+}
+.section-title{
  font-size:12px;
  font-weight:900;
- letter-spacing:2px;
- color:var(--light);
-}
-
-.columns{
- display:grid;
- grid-template-columns:minmax(0,1fr) minmax(0,1fr);
- gap:10px;
- text-align:left;
-}
-
-.clubPanel{
- min-width:0;
- padding:12px 8px;
- border:1px solid #d4af3725;
- background:#00000025;
- border-radius:13px;
-}
-
-.clubTitle{
- text-align:center;
- font-size:11px;
- font-weight:900;
- padding-bottom:13px;
- border-bottom:1px solid #ffffff12;
-}
-
-.sectionTitle{
+ letter-spacing:1px;
  color:var(--gold);
- font-size:10px;
- font-weight:800;
- letter-spacing:2px;
- margin:18px 0 10px;
+ margin:23px 0 12px;
 }
-
 .event{
  display:flex;
  align-items:center;
- gap:7px;
- padding:9px 5px;
- margin-bottom:5px;
- background:#ffffff05;
- border-radius:6px;
- animation:eventIn .5s both;
-}
-
-@keyframes eventIn{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:none}
-}
-
-.minute{
- flex-shrink:0;
- font:700 19px Rajdhani;
- color:#e4c16b;
-}
-
-.player{
- font-size:11px;
- font-weight:600;
- overflow-wrap:anywhere;
- line-height:1.5;
-}
-
-.empty{
- color:#a18c96;
- font-size:11px;
- padding:10px 4px;
-}
-
-.motm{
- padding:14px;
- border:1px solid #d4af3725;
+ gap:10px;
+ padding:12px;
+ background:#ffffff06;
  border-radius:12px;
- color:var(--light);
- font-size:15px;
- font-weight:800;
- background:#d4af3708;
+ border-left:3px solid #d00030;
+ margin-bottom:8px;
+ animation:reveal .5s both;
 }
-
-.news{
- padding:22px 12px;
- border:1px solid #d4af3755;
- border-radius:14px;
- background:linear-gradient(135deg,#59132e,#1b0914);
+.event.away{
+ border-left-color:#24b47e;
 }
-
-.newsLabel{
- font-size:9px;
- color:#c3a065;
- letter-spacing:3px;
-}
-
-.headline{
- font-size:clamp(21px,6vw,32px);
+.minute{
+ width:42px;
+ flex-shrink:0;
+ color:var(--gold);
+ font-size:16px;
  font-weight:900;
- line-height:1.3;
- margin:15px 0 5px;
 }
-
-.analysis{
- padding:20px 15px;
- background:linear-gradient(130deg,#4d142b60,#d4af3708);
- border:1px solid #d4af3738;
- border-radius:14px;
+.event-info{flex:1}
+.event-info b{
  font-size:13px;
- line-height:1.85;
- font-weight:500;
+ display:block;
 }
-
-.analysis p{margin:0}
-
-.analysis p+p{
- margin-top:12px;
- padding-top:12px;
- border-top:1px solid #d4af3720;
+.event-info small{
+ display:block;
+ font-size:11px;
+ color:var(--muted);
+ margin-top:5px;
 }
-
+.event-score{
+ font-size:13px;
+ font-weight:900;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:7px;
+}
+.stat{
+ background:#ffffff06;
+ border:1px solid #ffffff12;
+ padding:15px 4px;
+ text-align:center;
+ border-radius:12px;
+}
+.stat b{
+ display:block;
+ color:var(--gold);
+ font-size:clamp(11px,3.4vw,18px);
+}
+.stat small{
+ display:block;
+ font-size:9px;
+ color:var(--muted);
+ margin-top:8px;
+}
 .actions{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:10px;
- margin-top:12px;
+ margin-top:20px;
 }
-
-.actions button,.again,.shareBox button,.shareBox a{
+.action{
  padding:15px 8px;
  border-radius:12px;
- border:1px solid #d4af3755;
- background:#2d0d1e;
- color:var(--light);
- font-size:11px;
+ font-size:12px;
  font-weight:800;
-}
-
-.actions .telegram{
- background:#168ac0;
+ background:#171317;
  color:white;
- border-color:#40b9f0;
+ border:1px solid #ffffff20;
 }
-
-.actions .xButton{
- background:#080808;
- color:white;
- border-color:#ffffff35;
+.action.save{
+ background:linear-gradient(110deg,#b27c20,#ffe3a0);
+ color:#3b1400;
 }
-
-.actions .download{
- grid-column:1/-1;
- background:var(--metal);
- color:#270b16;
+.action.share{
+ background:#8c0022;
+ border-color:#e00040;
 }
-
-.again{
- width:100%;
- margin-top:10px;
+.action svg{
+ width:17px;
+ height:17px;
+ vertical-align:middle;
+ margin-right:5px;
 }
-
-.disclaimer{
- margin-top:20px;
- color:#98858d;
- font-size:9px;
- line-height:1.7;
+footer{
+ text-align:center;
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.8;
+ padding:24px 0;
 }
-
-.particle{
+#particles{
  position:fixed;
- z-index:200;
+ inset:0;
+ width:100%;
+ height:100%;
  pointer-events:none;
- top:-15px;
- animation:fall 3s linear forwards;
+ z-index:30;
 }
-
-@keyframes fall{
- to{
- transform:translate(var(--drift),110vh) rotate(800deg);
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translate(-50%,30px);
+ width:max-content;
+ max-width:90%;
+ padding:14px 20px;
+ background:#221309;
+ border:1px solid var(--gold);
+ color:#ffe4a0;
+ border-radius:14px;
+ font-size:12px;
+ font-weight:700;
+ text-align:center;
  opacity:0;
- }
+ pointer-events:none;
+ transition:.3s;
+ z-index:100;
 }
-
-.sharePanel{
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+.modal{
  display:none;
  position:fixed;
  inset:0;
- z-index:400;
- background:#000e;
- backdrop-filter:blur(10px);
+ z-index:80;
+ background:#000d;
  padding:20px;
+ align-items:center;
+ justify-content:center;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:min(450px,100%);
+ max-height:90vh;
  overflow:auto;
-}
-
-.sharePanel.show{display:block}
-
-.shareBox{
- width:100%;
- max-width:420px;
- margin:10px auto;
- padding:20px;
- border:1px solid #d4af3770;
- border-radius:18px;
- background:linear-gradient(145deg,#390d20,#10070d);
+ background:#1b0b10;
+ border:1px solid var(--gold);
+ border-radius:20px;
+ padding:16px;
  text-align:center;
 }
-
-.shareBox img{
+.modal-box img{
  width:100%;
- max-height:52vh;
- object-fit:contain;
- margin:15px 0;
- border-radius:8px;
-}
-
-.shareBox button,.shareBox a{
- display:block;
- width:100%;
- margin-top:8px;
- text-decoration:none;
-}
-
-.shareBox p{
- font-size:11px;
- line-height:1.8;
- color:#d3beca;
-}
-
-.toast{
- position:fixed;
- z-index:500;
- bottom:25px;
- left:50%;
- transform:translateX(-50%);
- background:#24101d;
- border:1px solid #d4af37;
- color:#ffe6a0;
- padding:13px 20px;
  border-radius:12px;
- font-size:11px;
- text-align:center;
- max-width:90%;
 }
-
-@media(orientation:landscape) and (max-height:550px){
- body{padding:10px}
- .arena{padding:15px}
- .brand{font-size:23px}
- .league{margin:7px 0 12px}
- .match{margin:10px 0}
- .slot{height:85px;margin-top:8px}
- .number{font-size:85px}
- footer{margin-top:10px}
+.modal-box button{
+ width:100%;
+ margin-top:10px;
 }
-
+@media(min-width:750px){
+ .panel{padding:25px 35px}
+}
+@media(orientation:landscape) and (min-width:700px){
+ .wrap{width:min(1100px,95%)}
+ .layout{
+ display:grid;
+ grid-template-columns:240px minmax(0,1fr);
+ gap:20px;
+ align-items:center;
+ }
+}
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
+ *,*:before,*:after{
  animation-duration:.01ms!important;
- transition-duration:.01ms!important;
  }
 }
 </style>
@@ -568,1531 +460,902 @@ footer{
 
 <body>
 
-<main>
- <div class="brand gold">GSHD VIP</div>
- <div class="league">DERBİ ÖZEL</div>
+<canvas id="particles"></canvas>
 
- <div class="arena">
+<div class="wrap">
 
-  <div class="stadium">TÜPRAŞ STADYUMU</div>
-  <div class="date">30 KASIM 2026 • 21:00</div>
+<header>GSHD <span>KAHİN</span></header>
+<div class="stars">★★★★★</div>
 
-  <div class="match">
+<div class="layout">
 
-   <div class="team bjk">
-    BEŞİKTAŞ
-    <div class="slot rolling" id="homeSlot">
-     <div class="number" id="home">0</div>
-    </div>
-   </div>
+<section class="oracle">
 
-   <div class="separator">:</div>
+<div class="avatar">
+<div class="ring"></div>
 
-   <div class="team">
-    <span class="gold">GALATASARAY</span>
-    <div class="slot rolling" id="awaySlot">
-     <div class="number" id="away">0</div>
-    </div>
-   </div>
+<svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="hood" x2="1" y2="1">
+<stop stop-color="#e50035"/>
+<stop offset=".55" stop-color="#650019"/>
+<stop offset="1" stop-color="#190008"/>
+</linearGradient>
+<linearGradient id="fur" x2="0" y2="1">
+<stop stop-color="#ffe2a0"/>
+<stop offset="1" stop-color="#b97720"/>
+</linearGradient>
+<linearGradient id="mane" x2="1" y2="1">
+<stop stop-color="#f5b52d"/>
+<stop offset="1" stop-color="#74340c"/>
+</linearGradient>
+</defs>
 
-  </div>
+<path d="M12 193 Q15 65 100 8 Q185 65 188 193 L145 207 L55 207Z"
+fill="url(#hood)" stroke="#e9b74d" stroke-width="3"/>
 
-  <button class="primary" id="predict" onclick="predict()">
-   DERBİYİ TAHMİN ET
-  </button>
+<path d="M35 163 Q15 75 100 36 Q185 75 165 163 L100 194Z"
+fill="#170b08"/>
 
-  <div class="progress">
-   <span id="progress"></span>
-  </div>
+<path d="M100 45 L127 55 L153 52 L150 78 L168 99
+L151 122 L159 143 L133 158 L119 180 L100 169
+L81 180 L67 158 L41 143 L49 122 L32 99 L50 78
+L47 52 L73 55Z" fill="url(#mane)"/>
 
- </div>
+<circle cx="62" cy="77" r="17" fill="#c48a32"/>
+<circle cx="138" cy="77" r="17" fill="#c48a32"/>
 
- <footer>WEAREGALA • GSHD VIP</footer>
-</main>
+<path d="M58 76 Q100 50 142 76 L143 117
+Q135 153 100 162 Q65 153 57 117Z" fill="url(#fur)"/>
 
-<div class="overlay" id="overlay">
- <div class="popup">
+<path d="M60 91 L88 99 L65 108Z" fill="#281307"/>
+<path d="M140 91 L112 99 L135 108Z" fill="#281307"/>
 
-  <div class="result">
+<g class="eye" fill="#fff6a0">
+<ellipse cx="76" cy="100" rx="7" ry="3"/>
+<ellipse cx="124" cy="100" rx="7" ry="3"/>
+</g>
 
-   <div class="resultBrand gold">GSHD VIP</div>
-   <div class="subtitle">DERBİ ÖZEL • MAÇ TAHMİNİ</div>
+<path d="M88 122 Q100 116 112 122 L100 134Z" fill="#30180b"/>
 
-   <div class="finalScore">
+<ellipse cx="86" cy="137" rx="17" ry="11" fill="#f8d798"/>
+<ellipse cx="114" cy="137" rx="17" ry="11" fill="#f8d798"/>
 
-    <div class="team bjk">
-     BEŞİKTAŞ
-     <div class="number" id="finalHome"></div>
-    </div>
+<path d="M100 130 L100 143 M84 143 Q100 153 116 143"
+fill="none" stroke="#45230d" stroke-width="3"/>
 
-    <div class="separator">:</div>
+<path d="M100 20 L110 34 L100 48 L90 34Z" fill="#ffd56b"/>
 
-    <div class="team">
-     <span class="gold">GALATASARAY</span>
-     <div class="number" id="finalAway"></div>
-    </div>
+<path d="M23 190 L65 170 L100 205 L135 170 L177 190"
+fill="none" stroke="#e6b44c" stroke-width="3"/>
 
-   </div>
+<circle cx="100" cy="187" r="12" fill="#e4b84d"/>
+<path d="M100 178 L103 184 L110 185 L105 190
+L106 197 L100 193 L94 197 L95 190 L90 185
+L97 184Z" fill="#7e0018"/>
+</svg>
 
-   <div class="verdict" id="verdict"></div>
-
-   <div class="news">
-    <div class="newsLabel">DERBİ MANŞETİ</div>
-    <div class="headline gold" id="headline"></div>
-   </div>
-
-   <div class="sectionTitle">GOL VE ASİSTLER</div>
-
-   <div class="columns">
-
-    <div class="clubPanel">
-
-     <div class="clubTitle">BEŞİKTAŞ</div>
-
-     <div class="sectionTitle">GOLLER</div>
-     <div id="bjkGoals"></div>
-
-     <div class="sectionTitle">ASİSTLER</div>
-     <div id="bjkAssists"></div>
-
-    </div>
-
-    <div class="clubPanel">
-
-     <div class="clubTitle gold">GALATASARAY</div>
-
-     <div class="sectionTitle">GOLLER</div>
-     <div id="gsGoals"></div>
-
-     <div class="sectionTitle">ASİSTLER</div>
-     <div id="gsAssists"></div>
-
-    </div>
-
-   </div>
-
-   <div class="sectionTitle">MAÇIN YILDIZI</div>
-   <div class="motm" id="motm"></div>
-
-   <div class="sectionTitle">MAÇ ANALİZİ</div>
-   <div class="analysis" id="analysis"></div>
-
-   <div class="disclaimer">
-    Eğlence amaçlı kurgusal maç simülasyonu.
-    Kadrolar temsili maç senaryosudur.
-   </div>
-
-   <footer>WEAREGALA • GSHD VIP</footer>
-
-  </div>
-
-  <div class="actions">
-
-   <button class="telegram"
-    onclick="sharePoster('telegram')">
-    TELEGRAM'DA PAYLAŞ
-   </button>
-
-   <button class="xButton"
-    onclick="sharePoster('x')">
-    𝕏 / DM PAYLAŞ
-   </button>
-
-   <button class="download"
-    id="downloadButton"
-    onclick="downloadResult()">
-    GÖRSELİ İNDİR
-   </button>
-
-  </div>
-
-  <button class="again" onclick="restart()">
-   YENİDEN TAHMİN ET
-  </button>
-
- </div>
 </div>
 
-<div class="sharePanel" id="sharePanel">
+<h1>SKORUN KAHİNİ</h1>
 
- <div class="shareBox">
+<p id="oracleText">
+Aslan gözlerini açtı...<br>
+Bakalım futbolun kaderinde ne var?
+</p>
 
-  <div class="resultBrand gold" id="shareTitle">
-   GÖRSEL PAYLAŞ
-  </div>
+</section>
 
-  <img id="posterPreview" alt="Derbi sonuç görseli">
+<section class="panel">
 
-  <p id="shareHint"></p>
+<div class="league">TRENDYOL SÜPER LİG</div>
 
-  <button onclick="nativeShare()">
-   GÖRSELİ PAYLAŞ
-  </button>
+<div class="date">
+4 Aralık 2026 Cuma • 20:00<br>
+<span>RAMS PARK</span>
+</div>
 
-  <button onclick="downloadResult()">
-   PNG OLARAK KAYDET
-  </button>
+<div class="match">
 
-  <a id="openApp"
-   target="_blank"
-   rel="noopener noreferrer">
-   UYGULAMAYI AÇ
-  </a>
+<div class="team home">
+<h2>GALATASARAY</h2>
+<small>EV SAHİBİ</small>
+</div>
 
-  <button onclick="closeShare()">
-   KAPAT
-  </button>
+<div class="score rolling" id="scoreboard">
+<div class="digit" id="home">0</div>
+<div class="colon">:</div>
+<div class="digit" id="away">0</div>
+</div>
 
- </div>
+<div class="team away">
+<h2>RİZESPOR</h2>
+<small>DEPLASMAN</small>
+</div>
 
+</div>
+
+<div class="status" id="status">
+KAHİN TAHMİNE HAZIR
+</div>
+
+<button class="predict" id="predict" onclick="predictMatch()">
+✦ TAHMİN ET ✦
+</button>
+
+</section>
+</div>
+
+<section class="panel result" id="result">
+
+<div class="result-title" id="resultTitle"></div>
+
+<div class="final-score">
+<small>GALATASARAY — RİZESPOR</small>
+<b id="finalScore">0 - 0</b>
+<small style="color:#ffd36b">KAHİNİN TAHMİNİ</small>
+</div>
+
+<div class="section-title">✦ MAÇ ANALİZİ</div>
+<div class="comment" id="comment"></div>
+
+<div class="section-title">⚽ GOLLER VE ASİSTLER</div>
+<div id="events"></div>
+
+<div class="section-title">📊 MAÇ İSTATİSTİKLERİ</div>
+<div class="stats" id="stats"></div>
+
+<div class="actions">
+
+<button class="action save" onclick="saveImage()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
+</svg>
+Görsel olarak kaydet
+</button>
+
+<button class="action" onclick="shareX()">
+<svg viewBox="0 0 24 24" fill="currentColor">
+<path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-7.4L5.4 22H2.2l7.2-8.3L1 2h6.4l4.5 6.8L18.9 2zM17.8 20h1.7L6.4 4H4.6z"/>
+</svg>
+X'te paylaş
+</button>
+
+<button class="action" onclick="shareDM()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="3" y="5" width="18" height="14" rx="3"/>
+<path d="m3 7 9 6 9-6"/>
+</svg>
+DM'den paylaş
+</button>
+
+<button class="action share" onclick="shareImage()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="18" cy="5" r="3"/>
+<circle cx="6" cy="12" r="3"/>
+<circle cx="18" cy="19" r="3"/>
+<path d="m9 10 6-3M9 14l6 3"/>
+</svg>
+Görseli paylaş
+</button>
+
+</div>
+</section>
+
+<footer>
+GSHD KAHİN • 2026/2027<br>
+Eğlence amaçlı skor simülasyonu
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="preview">
+<div class="modal-box">
+<img id="previewImage" alt="GSHD Kahin tahmin görseli">
+<button class="action save" onclick="downloadPreview()">
+PNG İNDİR
+</button>
+<button class="action" onclick="document.getElementById('preview').classList.remove('show')">
+KAPAT
+</button>
+</div>
 </div>
 
 <script>
 
 const $=id=>document.getElementById(id);
-
-const rand=(min,max)=>
- Math.floor(Math.random()*(max-min+1))+min;
-
+const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
 const pick=arr=>arr[rand(0,arr.length-1)];
-
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-/* GALATASARAY KADROSU SABİT */
-
 const squads={
-
- GS:{
-  scorers:[
-   ["Aleksey Batrakov",26],
-   ["Deniz Gül",25],
-   ["Barış Alper Yılmaz",19],
-   ["Yunus Akgün",16],
-   ["Mario Lemina",5],
-   ["Lucas Torreira",3],
-   ["Davinson Sánchez",3],
-   ["Abdülkerim Bardakcı",3]
-  ],
-
-  assists:[
-   "Aleksey Batrakov",
-   "Yunus Akgün",
-   "Barış Alper Yılmaz",
-   "Deniz Gül",
-   "Lucas Torreira",
-   "Mario Lemina",
-   "Eren Elmalı",
-   "Wilfried Singo"
-  ]
+ home:{
+ scorers:[
+ "Leroy Sané","Leroy Sané",
+ "Barış Alper Yılmaz","Barış Alper Yılmaz",
+ "Aleksey Batrakov","Aleksey Batrakov",
+ "Yunus Akgün","Gabriel Sara",
+ "Lucas Torreira","Davinson Sánchez",
+ "Abdülkerim Bardakcı","Wilfried Singo"
+ ],
+ assists:[
+ "Leroy Sané","Aleksey Batrakov",
+ "Gabriel Sara","Yunus Akgün",
+ "Barış Alper Yılmaz","Lucas Torreira",
+ "Mario Lemina","Ismail Jakobs",
+ "Wilfried Singo"
+ ]
  },
-
- /* BEŞİKTAŞ 2026-2027 GÜNCEL OYUNCU HAVUZU */
-
- BJK:{
-  scorers:[
-   ["Dušan Vlahović",35],
-   ["Leandro Trossard",15],
-   ["Václav Černý",12],
-   ["Orkun Kökçü",10],
-   ["Oh Hyeon-gyu",8],
-   ["Junior Olaitan",5],
-   ["Ernest Poku",4],
-   ["Semih Kılıçsoy",3],
-   ["Amir Murillo",2],
-   ["İlhan Fakılı",2],
-   ["Wilfred Ndidi",1],
-   ["Fabio Miretti",1],
-   ["Emirhan Topçu",1],
-   ["Emmanuel Agbadou",1]
-  ],
-
-  assists:[
-   "Leandro Trossard",
-   "Orkun Kökçü",
-   "Václav Černý",
-   "Junior Olaitan",
-   "Amir Murillo",
-   "Ernest Poku",
-   "Fabio Miretti",
-   "İlhan Fakılı",
-   "Rıdvan Yılmaz",
-   "Salih Özcan",
-   "Wilfred Ndidi",
-   "Kassoum Ouattara",
-   "Oh Hyeon-gyu",
-   "Milot Rashica",
-   "Dušan Vlahović"
-  ]
+ away:{
+ scorers:[
+ "Ali Sowe","Ali Sowe",
+ "Ahmed Kutucu","Ahmed Kutucu",
+ "Dire Mebude","Ibrahim Olawoyin",
+ "Qazim Laçi","Gennaro Borrelli",
+ "Attila Mocsi"
+ ],
+ assists:[
+ "Qazim Laçi","Ibrahim Olawoyin",
+ "Dire Mebude","Ahmed Kutucu",
+ "Taylan Antalyalı","Mithat Pala","Ali Sowe"
+ ]
  }
 };
 
-/* GERÇEKÇİ SKOR DAĞILIMI */
-
-function weighted(items){
-
- const total=items.reduce((s,x)=>s+x[1],0);
-
- let n=Math.random()*total;
-
- for(const [value,weight] of items){
-
-  n-=weight;
-
-  if(n<0)return value;
- }
-
- return items[items.length-1][0];
-}
-
-function realisticScore(){
-
- return [
-
-  weighted([
-   [0,25],[1,36],[2,25],[3,10],
-   [4,3],[5,.8],[6,.2]
-  ]),
-
-  weighted([
-   [0,15],[1,31],[2,30],[3,16],
-   [4,6],[5,1.5],[6,.5]
-  ])
-
- ];
-}
-
-/* DERBİYE ÖZEL MİZAH */
-
-const jokes={
-
- narrowWin:[
-
-  "Sarıyer'de kaybolan aslan Dolmabahçe'de bulundu. Kartalın uçuş izni iptal edildi.",
-
-  "Beşiktaş evinde misafir ağırladı. Misafir üç puanı aldı, ev sahibi faturayla baş başa kaldı.",
-
-  "Kartal havalandı ama aslan hava sahasını kapattı.",
-
-  "Beşiktaş'ın derbi planı güzeldi. Galatasaray'ın maça geleceğini hesaba katmamışlar.",
-
-  "Galatasaray ekonomik modda oynadı. Kartalın şarjı yine de 90 dakikaya yetmedi.",
-
-  "Beşiktaş üç puan için çıktı, katılım belgesiyle yetindi.",
-
-  "Kartalın kanatları vardı ama navigasyonu yoktu.",
-
-  "Dolmabahçe'de üç puanlık teslimat tamamlandı. Teslim alan Galatasaray.",
-
-  "Beşiktaş'ın üç puan rezervasyonu son dakika iptal edildi.",
-
-  "Kartal bugün gökyüzünü değil, Galatasaray'ın arkasını seyretti."
- ],
-
- win:[
-
-  "Beşiktaş savunması ücretsiz deneme sürümündeymiş. Galatasaray ikinci golde lisansı iptal etti.",
-
-  "Dolmabahçe'de kartal arama çalışmaları başladı.",
-
-  "Beşiktaş maça ev sahibi olarak başladı, Galatasaray tapu sahibi olarak bitirdi.",
-
-  "Kartal uçmayı denedi. Aslan yer çekiminin hâlâ geçerli olduğunu hatırlattı.",
-
-  "Beşiktaş'ın taktiği PDF olarak güzeldi. Sahada dosya açılmadı.",
-
-  "Beşiktaş savunması Bluetooth bağlantısını kaybetti.",
-
-  "Galatasaray hücumcuları Beşiktaş ceza sahasında ikametgâh başvurusu yaptı.",
-
-  "Dolmabahçe'de siyah beyaz ekran vardı. Galatasaray renkli yayına geçti.",
-
-  "Beşiktaş savunması açık büfe hizmet verdi. Aslan menüden golleri seçti.",
-
-  "Kartal gösterisi bekleyenler yanlış etkinliğe bilet almış. Bu akşam aslan gösterisi vardı.",
-
-  "Beşiktaş'ın taktik tahtası aslan görünce otomatik kapandı.",
-
-  "Kartalın uçuş rotası doğrudan puan kaybına çevrildi.",
-
-  "Beşiktaş stadyumunda Wi-Fi şifresi değişti: EnBuyukGalatasaray.",
-
-  "Kartal zirveye çıkmak istedi ama asansör sadece Galatasaray'a çalışıyormuş.",
-
-  "Beşiktaş'ın derbi videosu sadece maç önü görüntülerinden oluşacak."
- ],
-
- bigWin:[
-
-  "SON DAKİKA: Kartalın kara kutusu aranıyor. Son kayıtlarda sadece Galatasaray golleri duyuluyor.",
-
-  "Beşiktaş savunması fabrika ayarlarına döndürüldü. Teknik servis bile gollere yetişemedi.",
-
-  "Galatasaray maç oynamadı, Dolmabahçe'de uygulamalı matematik dersi verdi.",
-
-  "Kartalın uçuş izni, pilot lisansı ve bagaj hakkı aynı anda iptal edildi.",
-
-  "Beşiktaş savunması Google Haritalar'da çevrimdışı görünüyor.",
-
-  "Skorbordun garanti süresi doldu. Galatasaray cihazı fazla çalıştırdı.",
-
-  "Beşiktaş maçın özetini yayınlamak yerine belgesel kuşağına geçmeyi düşünüyor.",
-
-  "Dolmabahçe'de gol yağmuru nedeniyle kartallar için kırmızı kodlu uyarı verildi.",
-
-  "Beşiktaş kalecisinin fazla mesai ücreti tartışmaya açıldı.",
-
-  "Beşiktaş savunmasının mevcut yazılımı Galatasaray ile uyumlu değil.",
-
-  "Derbi yerine Galatasaray'ın gol koleksiyonu sergilendi.",
-
-  "Kartalın kanatları garanti kapsamından çıkarıldı.",
-
-  "Beşiktaş savunması müşteri hizmetlerine bağlanıyor. Tahmini bekleme süresi 90 dakika.",
-
-  "Galatasaray Dolmabahçe'yi ziyaret etmedi. Komple mülkü sarı-kırmızıya boyadı.",
-
-  "Beşiktaş'ın taktik tahtasında savunma klasörü silinmiş. Geri dönüşüm kutusunda da yok.",
-
-  "Derbi bitti ama Beşiktaş savunmasının yükleme ekranı hâlâ yüzde 99'da.",
-
-  "Kartal uçamadı, skorbord uçtu.",
-
-  "Beşiktaş savunması bugün turistik geziye çıkmış.",
-
-  "Beşiktaş kalecisi maç topuna engelleme isteği gönderdi.",
-
-  "Dolmabahçe'de kartal belgeseli çekilecekti. Yönetmen filmi aslan belgeseline çevirdi.",
-
-  "Beşiktaş yönetimi skorborddaki rakamların küçültülmesi için başvuru hazırlıyor.",
-
-  "Kartalın uçuş geçmişi silindi. Son aramalar: Aslandan nasıl kaçılır?",
-
-  "Beşiktaş savunmasının konumu bulunamadı. Cihaz sahibinin hesabına giriş yapması gerekiyor.",
-
-  "Galatasaray gol atmayı bıraksa bile Beşiktaş savunması hâlâ kendine gelemiyor.",
-
-  "Kartalın uçuşuna dair tek görüntü, maç öncesindeki seremoniden kaldı."
- ],
-
- draw:[
-
-  "Kartal bir puan alınca bayram etti. Aslan iki puan bıraktığı için üzgün.",
-
-  "Puanlar paylaşıldı, büyüklük paylaşılmadı. Türkiye'nin en büyüğü yine Galatasaray.",
-
-  "Kartalın uçuşu rötar yaptı, aslanın avı yarına kaldı.",
-
-  "Beşiktaş bir puanla kurtuldu. Galatasaray taraftarı yeniden tahmin et butonunu arıyor.",
-
-  "Derbinin kazananı tansiyon aleti satan eczaneler oldu.",
-
-  "Kartal ve aslan puanları bölüştü. Ormanın krallığı değişmedi.",
-
-  "Galatasaray iki puan bıraktı. Beşiktaş bulduğu bir puanı hatıra olarak saklayabilir.",
-
-  "Maç berabere bitti ama Galatasaray'ın beş yıldızı yerinde.",
-
-  "Kartal beraberliği zafer belgesine dönüştürmek için fotokopici arıyor.",
-
-  "Puanlar eşit, hedefler farklı. Galatasaray şampiyonluk yoluna devam ediyor."
- ],
-
- highDraw:[
-
-  "Savunmalar toplu izin kullanırken hücumcular fazla mesai yaptı.",
-
-  "İki takım futbol oynamaya geldi, ortaya basketbol skoru çıktı.",
-
-  "Kartal ve aslan savunma tuşunu unutmuş.",
-
-  "İki takımın savunması maç boyunca uçak modundaydı.",
-
-  "Skorbord maç sonunda şarja takıldı.",
-
-  "Beşiktaş bu kadar gol atıp yine kazanamadı.",
-
-  "Derbi özetini hazırlayan editör fazla mesaiye kaldı.",
-
-  "Kartal gol attı, aslan cevap verdi. Dolmabahçe'de 90 dakikalık mesajlaşma."
- ],
-
- loss:[
-
-  "Beşiktaş bir derbi kazandı, Galatasaray tarih yazmaya devam ediyor.",
-
-  "Kartal bugün uçmuş olabilir ama ormanın kralı hâlâ aslan.",
-
-  "Beşiktaş'a üç puan, Galatasaray'a beş yıldız.",
-
-  "Bir maç kaybedilir, şampiyonluk hedefi değişmez.",
-
-  "Beşiktaş bugün kazandı. Galatasaray'ın kupa müzesinde herhangi bir eksilme yaşanmadı.",
-
-  "Kartal bugün manşet oldu. Aslan yıllardır tarih yazıyor.",
-
-  "Beşiktaş derbiyi kazandı diye yıldız sayıları değişmedi.",
-
-  "Aslan bugün avını kaçırdı ama krallık koltuğundan kalkmış değil.",
-
-  "Beşiktaş bu skoru arşivleyebilir. Galatasaray'ın arşivinde Avrupa kupaları var.",
-
-  "Skorbord bugün Beşiktaş'ı gösterdi. Tarih kitapları hâlâ Galatasaray'ı anlatıyor.",
-
-  "Aslanın bir günlük tatili kartalı sevindirdi.",
-
-  "Galatasaray bir maç kaybetti diye küçülmez."
- ],
-
- bigLoss:[
-
-  "Simülasyonun yazılımcısı acil toplantıya çağrıldı. Skor hatalı olabilir, Galatasaray'ın büyüklüğü değil.",
-
-  "Bu skorun ekran görüntüsünü almamak da bir seçenek. Beş yıldızımız yerinde.",
-
-  "Aslan kötü bir gece geçirdi. Bir gecelik skor yılların başarılarını silemez.",
-
-  "Taktik tahtası yeniden başlatılıyor. Galatasaray'ın büyüklük ayarlarına dokunulmadı.",
-
-  "Bu skor VAR'a değil, yazılım departmanına gönderilmeli.",
-
-  "Bir maçın sonucu ne olursa olsun, sarı-kırmızı sevda skor tabelasına sığmaz.",
-
-  "Kartal bugün gökyüzünde. Aslanın tahtı hâlâ yerinde.",
-
-  "Galatasaray kaybedebilir ama Galatasaraylı olmak hiçbir zaman kaybetmek değildir."
- ],
-
- zero:[
-
-  "90 dakika boyunca kartal uçmadı, aslan avlanmadı. Belgesel ekibi çekimleri yarıda bıraktı.",
-
-  "Skorbord ekran koruyucusunda kaldı.",
-
-  "Derbinin en hareketli anı hakemin son düdüğü oldu.",
-
-  "Beşiktaş gol yemedi diye seviniyor. Galatasaray gol atamadığı için üzgün.",
-
-  "İki takım da gol atmayı sonraki maça erteledi.",
-
-  "Kartalın uçuşu iptal, aslanın avı ertelendi.",
-
-  "Dolmabahçe'de 90 dakikalık gol bekleme simülasyonu tamamlandı.",
-
-  "Galatasaray'ın gol butonu çalışmadı. Beş yıldız sistemi sorunsuz çalışıyor."
- ]
-};
-
-/* DERBİ MANŞETLERİ */
-
-const headlines={
-
- narrowWin:[
-  "KARTALIN UÇUŞU İPTAL!",
-  "ASLAN DOLMABAHÇE'DE!",
-  "KARTAL YERE İNDİ!",
-  "KRAL GELDİ, PUANI ALDI!",
-  "KARTALIN ŞARJI BİTTİ!"
- ],
-
- win:[
-  "KARTAL KAYIP, ASLAN SAHADA!",
-  "DOLMABAHÇE'NİN TAPUSU ASLANDA!",
-  "KARTALIN NAVİGASYONU BOZULDU!",
-  "BEŞİKTAŞ'A UÇUŞ YASAĞI!",
-  "ASLAN AVLADI, KARTAL İZLEDİ!",
-  "KARTALIN KANATLARI YETMEDİ!",
-  "DOLMABAHÇE'DE ASLAN DEVRİ!"
- ],
-
- bigWin:[
-  "KARTALIN KARA KUTUSU ARANIYOR!",
-  "DOLMABAHÇE'DE GOL FELAKETİ!",
-  "SKORBORD İSYAN ETTİ!",
-  "KARTAL FABRİKA AYARLARINA DÖNDÜ!",
-  "BEŞİKTAŞ SAVUNMASI BULUNAMADI!",
-  "DOLMABAHÇE SARI KIRMIZI!",
-  "KARTALIN UÇUŞ LİSANSI İPTAL!",
-  "SİYAH BEYAZ EKRAN ÇÖKTÜ!",
-  "KARTAL TEKNİK SERVİSTE!",
-  "ASLAN GELDİ, SİSTEM ÇÖKTÜ!"
- ],
-
- draw:[
-  "PUANLAR ORTAK, BÜYÜKLÜK DEĞİL!",
-  "KARTAL BİR PUANLA KURTULDU!",
-  "ASLAN İKİ PUAN BIRAKTI!",
-  "KRALLIK EL DEĞİŞTİRMEDİ!",
-  "TANSİYON DERBİYİ KAZANDI!"
- ],
-
- highDraw:[
-  "SKORBORD FAZLA MESAİDE!",
-  "SAVUNMALAR İZİNLİ!",
-  "DERBİ Mİ, BASKETBOL MU?",
-  "GOLLER VAR, GALİP YOK!"
- ],
-
- loss:[
-  "BİR MAÇ DEĞİL, BİR TARİH!",
-  "EN BÜYÜK YİNE GALATASARAY!",
-  "ASLANIN TAHTI YERİNDE!",
-  "BEŞ YILDIZ, TEK SEVDA!",
-  "SKOR GEÇİCİ, BÜYÜKLÜK KALICI!"
- ],
-
- bigLoss:[
-  "BAŞIMIZ DİK, SEVDAMIZ AYNI!",
-  "KRALLIK BİR MAÇLA DEĞİŞMEZ!",
-  "YAZILIMCI GÖREVE!",
-  "GALATASARAY HER ZAMAN BÜYÜK!",
-  "BİR MAÇ KAYBEDİLİR, TARİH DEĞİL!"
- ],
-
- zero:[
-  "GOLLER YARINA ERTELENDİ!",
-  "SKORBORD UYKU MODUNDA!",
-  "KARTAL UÇMADI, ASLAN AVLANMADI!",
-  "GOL BUTONU ARIZALANDI!"
- ]
-};
-
-/* UYGULAMA DURUMU */
-
-let timer;
+const winComments=[
+ "Çayımızı içtik, üç puanımızı aldık. Rize'ye selamlar, çaylar güzeldi!",
+ "Rizespor çayı getirdi, Galatasaray hesabı kapattı. Afiyet olsun Aslanlar!",
+ "RAMS Park'ta çaylar demli, goller bol! Üç puanımızı da yanımıza aldık.",
+ "Çayın yanında üç puan ikramımızdır. Liderlik koltuğuna minder bile koyduk!",
+ "Rize çayının yanına sarı kırmızı futbol iyi gitti. Hesabı Aslan ödedi!",
+ "Kahin söyledi, Aslan yaptı. Çaylar şirketten, üç puan Galatasaray'dan!"
+];
+
+const loseComments=[
+ "Kahin bugün çayı fazla kaçırmış. Bir maçla Aslanlığımız değişmez!",
+ "Rize çayı bugün biraz acı geldi. Şampiyonluk yolculuğu devam ediyor.",
+ "Bugün çay Rizespor'dan, moral bizden. Kahin kristal küresini servise gönderiyor!",
+ "Rakipler hemen sevinmesin. Aslan bir maçla tahtından inmez!",
+ "Kahin bugün gözlüğünü evde unutmuş. Neyse, hedef yine şampiyonluk!"
+];
+
+const drawComments=[
+ "Çayı ortak içtik, puanları bölüştük. Hesabı kim ödeyecek?",
+ "Çay demlendi ama üç puan demlenemedi. Birer puanla masadan kalkıyoruz.",
+ "Kristal küre bile kararsız kaldı. Neyse, çaylar soğumasın!",
+ "İki takım da çayını içti, hesabı yarı yarıya ödedik.",
+ "Kahin uzatmaları bekledi ama çay molası daha uzun sürdü!"
+];
+
+let current=null;
 let busy=false;
-let result=null;
-let posterFile=null;
-let posterURL=null;
-let posterPromise=null;
-let lastJoke="";
-let lastHeadline="";
+let previewURL=null;
+let toastTimer;
 
-/* SKOR ANİMASYONU */
-
-function roll(){
-
- $("home").textContent=rand(0,6);
- $("away").textContent=rand(0,6);
+function toast(message){
+ $("toast").textContent=message;
+ $("toast").classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>{
+ $("toast").classList.remove("show");
+ },3500);
 }
 
-function startRolling(){
+let rollingTimer=setInterval(()=>{
+ $("home").textContent=rand(0,7);
+ $("away").textContent=rand(0,5);
+},65);
 
- clearInterval(timer);
+function generateScore(){
+ const r=Math.random();
 
- $("homeSlot").className="slot rolling";
- $("awaySlot").className="slot rolling";
+ if(r<.68){
+ const h=rand(1,5);
+ return [h,rand(0,Math.min(h-1,3))];
+ }
 
- roll();
+ if(r<.88){
+ const n=rand(0,3);
+ return [n,n];
+ }
 
- timer=setInterval(roll,75);
+ const a=rand(1,4);
+ return [rand(0,a-1),a];
 }
 
-async function predict(){
+async function predictMatch(){
 
  if(busy)return;
 
  busy=true;
+ current=null;
+ clearInterval(rollingTimer);
 
  $("predict").disabled=true;
+ $("result").classList.remove("show");
+ $("scoreboard").classList.add("rolling");
 
- $("predict").textContent="DERBİ SKORU BELİRLENİYOR";
+ $("status").textContent="KAHİN GELECEĞİ OKUYOR...";
+ $("predict").textContent="TAHMİN EDİLİYOR...";
+ $("oracleText").textContent="Kristal küre hareketlendi...";
 
- clearInterval(timer);
+ const [h,a]=generateScore();
 
- const [h,a]=realisticScore();
-
- for(let i=0;i<26;i++){
-
-  roll();
-
-  $("progress").style.width=
-   ((i+1)/30*100)+"%";
-
-  await sleep(40+i*i*.37);
+ for(let i=0;i<30;i++){
+ $("home").textContent=rand(0,7);
+ $("away").textContent=rand(0,5);
+ await sleep(35+Math.pow(i/29,3)*280);
  }
 
  $("home").textContent=h;
 
- $("homeSlot").className="slot locked";
-
- for(let i=0;i<8;i++){
-
-  $("away").textContent=rand(0,6);
-
-  await sleep(65+i*18);
+ for(let i=0;i<6;i++){
+ $("away").textContent=rand(0,5);
+ await sleep(110+i*45);
  }
 
  $("away").textContent=a;
+ $("scoreboard").classList.remove("rolling");
 
- $("awaySlot").className="slot locked";
-
- $("progress").style.width="100%";
-
- await sleep(650);
+ $("status").textContent="✦ TAHMİN TAMAMLANDI ✦";
+ $("oracleText").textContent="Kahin kararını verdi!";
 
  showResult(h,a);
+
+ if(h>a)celebrate();
+
+ $("predict").disabled=false;
+ $("predict").textContent="↻ YENİ TAHMİN";
+ busy=false;
 }
 
-/* GOL VE ASİST SİSTEMİ */
-
-function makeMinutes(count){
-
- const minutes=new Set();
-
- while(minutes.size<count){
-
-  minutes.add(rand(1,90));
- }
-
- return [...minutes];
+function minuteText(n){
+ return n>90?"90+"+(n-90):String(n);
 }
-
-function makeGoals(team,count,minutes){
-
- const squad=squads[team];
-
- const goals=[];
-
- for(let i=0;i<count;i++){
-
-  const scorer=weighted(squad.scorers);
-
-  const assist=Math.random()<.17
-   ?null
-   :pick(squad.assists.filter(p=>p!==scorer));
-
-  goals.push({
-   team,
-   scorer,
-   assist,
-   minute:minutes.pop()
-  });
- }
-
- return goals.sort((a,b)=>a.minute-b.minute);
-}
-
-function category(h,a){
-
- if(h===0&&a===0)return "zero";
- if(a-h>=3)return "bigWin";
- if(a-h===1)return "narrowWin";
- if(a>h)return "win";
- if(h===a&&h>=3)return "highDraw";
- if(h===a)return "draw";
- if(h-a>=3)return "bigLoss";
-
- return "loss";
-}
-
-function verdict(h,a){
-
- if(a-h>=3)return "DOLMABAHÇE'DE ASLAN ŞOV";
- if(a>h)return "DERBİNİN KRALI GALATASARAY";
- if(h===a)return "PUANLAR PAYLAŞILDI";
-
- return "BİR MAÇ DEĞİL, BİR SEVDA";
-}
-
-function getHeadline(h,a){
-
- const pool=headlines[category(h,a)];
-
- const available=pool.filter(x=>x!==lastHeadline);
-
- lastHeadline=pick(available.length?available:pool);
-
- return lastHeadline;
-}
-
-/* MAÇ ANALİZİ */
-
-function getAnalysis(h,a,goals){
-
- const pool=jokes[category(h,a)];
-
- const available=pool.filter(x=>x!==lastJoke);
-
- const first=pick(available.length?available:pool);
-
- lastJoke=first;
-
- const second=pick(pool.filter(x=>x!==first));
-
- const lines=[first,second];
-
- const counts={};
-
- goals.forEach(g=>{
-
-  const key=g.team+"|"+g.scorer;
-
-  counts[key]=(counts[key]||0)+1;
- });
-
- const best=Object.entries(counts)
-  .sort((a,b)=>b[1]-a[1])[0];
-
- if(best&&best[1]>=2){
-
-  const [team,name]=best[0].split("|");
-
-  const achievement=best[1]>=3
-   ?best[1]+" golle şov yaptı."
-   :"Duble yaptı.";
-
-  if(team==="GS"){
-
-   lines.push(
-    name+" "+achievement+
-    " Kartalın kanat bakım masrafları arttı."
-   );
-
-  }else{
-
-   lines.push(
-    name+" "+achievement+
-    " Ancak Galatasaray'ın büyüklüğü bir derbi skoruna sığmaz."
-   );
-  }
- }
-
- if(h>a){
-
-  lines.push(
-   "Skor ne olursa olsun Türkiye'nin en büyüğü Galatasaray! Beş yıldız, tek sevda."
-  );
-
- }else if(h===a){
-
-  lines.push(
-   "Puanlar eşit olabilir, hedefler eşit değil. Galatasaray'ın hedefi yine şampiyonluk."
-  );
-
- }else if(h===0){
-
-  lines.push(
-   "Galatasaray kalesi bugün kapalı gişeydi. Kartalın giriş bileti geçersiz sayıldı."
-  );
-
- }else{
-
-  lines.push(
-   pick(pool.filter(x=>x!==first&&x!==second))
-  );
- }
-
- return lines;
-}
-
-function getMOTM(goals,h,a){
-
- if(!goals.length)return "Kaleciler";
-
- const points={};
-
- goals.filter(g=>
-  h===a||g.team===(a>h?"GS":"BJK")
- ).forEach(g=>{
-
-  points[g.scorer]=(points[g.scorer]||0)+3;
-
-  if(g.assist){
-
-   points[g.assist]=(points[g.assist]||0)+2;
-  }
- });
-
- return Object.entries(points)
-  .sort((a,b)=>b[1]-a[1])[0][0];
-}
-
-function renderEvents(id,goals,type){
-
- const items=type==="assist"
-  ?goals.filter(g=>g.assist)
-  :goals;
-
- $(id).innerHTML=items.length
-
- ?items.map((g,i)=>`
-
-  <div class="event"
-   style="animation-delay:${i*100}ms">
-
-   <div class="minute">${g.minute}'</div>
-
-   <div class="player">
-    ${type==="assist"?g.assist:g.scorer}
-   </div>
-
-  </div>
-
- `).join("")
-
- :`<div class="empty">
-  ${type==="assist"?"Asist yok":"Gol yok"}
- </div>`;
-}
-
-/* SONUÇ EKRANI */
 
 function showResult(h,a){
 
- const minutes=makeMinutes(h+a);
+ const title=h>a
+ ?"ASLANIN ZAFERİ!"
+ :h<a?"KAHİN ŞAŞIRDI!"
+ :"PUANLAR PAYLAŞILDI";
 
- const bjk=makeGoals("BJK",h,minutes);
+ const joke=pick(h>a?winComments:h<a?loseComments:drawComments);
 
- const gs=makeGoals("GS",a,minutes);
+ let events=[];
+ let used=new Set();
 
- const goals=[...bjk,...gs];
+ function goals(count,side){
 
- result={
-  h,a,bjk,gs,
-  verdict:verdict(h,a),
-  headline:getHeadline(h,a),
-  motm:getMOTM(goals,h,a),
-  analysis:getAnalysis(h,a,goals)
- };
+ const squad=squads[side];
 
- $("finalHome").textContent=h;
- $("finalAway").textContent=a;
- $("verdict").textContent=result.verdict;
- $("headline").textContent=result.headline;
+ for(let i=0;i<count;i++){
 
- renderEvents("bjkGoals",bjk,"goal");
- renderEvents("bjkAssists",bjk,"assist");
- renderEvents("gsGoals",gs,"goal");
- renderEvents("gsAssists",gs,"assist");
+ let minute;
 
- $("motm").textContent="★ "+result.motm;
+ do{
+ minute=rand(3,95);
+ }while(used.has(minute));
 
- $("analysis").innerHTML=result.analysis
-  .map(t=>`<p>${t}</p>`).join("");
+ used.add(minute);
 
- $("overlay").classList.add("show");
+ const scorer=pick(squad.scorers);
+ const assist=Math.random()<.14
+ ?"Asistsiz gol"
+ :pick(squad.assists.filter(p=>p!==scorer));
 
- $("overlay").scrollTop=0;
-
- document.body.style.overflow="hidden";
-
- if(a>h&&!matchMedia(
-  "(prefers-reduced-motion: reduce)"
- ).matches){
-
-  particles();
+ events.push({minute,scorer,assist,side});
+ }
  }
 
- preparePoster().catch(()=>{});
+ goals(h,"home");
+ goals(a,"away");
+
+ events.sort((x,y)=>x.minute-y.minute);
+
+ let hs=0,as=0;
+
+ events.forEach(e=>{
+ if(e.side==="home")hs++;
+ else as++;
+ e.score=hs+" - "+as;
+ });
+
+ let summary;
+
+ if(events.length){
+
+ const first=events[0];
+
+ summary=`Mücadelenin gol perdesini ${minuteText(first.minute)}. dakikada ${first.scorer} açtı. `;
+
+ if(h>a){
+ summary+="Galatasaray hücumdaki etkili oyunuyla üstünlüğü ele geçirdi ve taraftarının desteğiyle galibiyete ulaştı.";
+ }else if(h<a){
+ summary+="Rizespor yakaladığı fırsatları değerlendirirken Galatasaray aradığı sonucu bulamadı.";
+ }else{
+ summary+="Karşılıklı ataklarla geçen mücadelede iki takım da üstünlüğü sağlayamadı.";
+ }
+
+ summary+=` Karşılaşma ${h}-${a} sona erdi.`;
+
+ }else{
+ summary="İki takımın da gol bulamadığı karşılaşma 0-0 sona erdi.";
+ }
+
+ const possession=rand(51,68);
+
+ const stats=[
+ {label:"Topa sahip olma",value:`%${possession} - %${100-possession}`},
+ {label:"Toplam şut",value:`${Math.max(h,rand(8,20))} - ${Math.max(a,rand(4,13))}`},
+ {label:"Korner",value:`${rand(3,9)} - ${rand(1,6)}`}
+ ];
+
+ current={h,a,title,joke,summary,events,stats};
+
+ $("resultTitle").textContent=title;
+ $("finalScore").textContent=h+" - "+a;
+
+ $("comment").innerHTML=
+ `<div>${summary}</div><strong>${joke}</strong>`;
+
+ $("events").innerHTML=events.length
+ ?events.map((e,i)=>`
+ <div class="event ${e.side==="away"?"away":""}"
+ style="animation-delay:${i*100}ms">
+ <div class="minute">${minuteText(e.minute)}'</div>
+ <div class="event-info">
+ <b>⚽ ${e.scorer}</b>
+ <small>${e.assist==="Asistsiz gol"?e.assist:"Asist: "+e.assist}</small>
+ <small>${e.side==="home"?"Galatasaray":"Rizespor"}</small>
+ </div>
+ <div class="event-score">${e.score}</div>
+ </div>`).join("")
+ :'<div class="comment">Gol sesi çıkmadı. Kahin bile uyuyakaldı!</div>';
+
+ $("stats").innerHTML=stats.map(s=>`
+ <div class="stat">
+ <b>${s.value}</b>
+ <small>${s.label}</small>
+ </div>`).join("");
+
+ $("result").classList.add("show");
+
+ setTimeout(()=>{
+ $("result").scrollIntoView({
+ behavior:"smooth",
+ block:"start"
+ });
+ },250);
 }
 
-function particles(){
+// PREMIUM PNG GÖRSEL OLUŞTURMA
+// Harici ekran görüntüsü kütüphanesi gerekmez.
 
- for(let i=0;i<100;i++){
+function createImage(){
 
-  const p=document.createElement("div");
+ if(!current)return null;
 
-  p.className="particle";
-
-  p.style.left=rand(0,100)+"vw";
-  p.style.width=rand(3,8)+"px";
-  p.style.height=rand(5,13)+"px";
-
-  p.style.background=pick([
-   "#d4af37",
-   "#ffe6a0",
-   "#e5002b",
-   "#ffd500"
-  ]);
-
-  p.style.animationDelay=rand(0,900)+"ms";
-
-  p.style.setProperty(
-   "--drift",
-   rand(-150,150)+"px"
-  );
-
-  document.body.appendChild(p);
-
-  setTimeout(()=>p.remove(),4100);
- }
-}
-
-/* PNG DERBİ POSTERİ
-   SKOR + MANŞET + GOL + ASİST */
-
-async function createPoster(r){
-
- if(document.fonts){
-
-  await document.fonts.ready;
- }
-
+ const d=current;
  const canvas=document.createElement("canvas");
-
- const W=1080;
-
- canvas.width=W;
-
  const ctx=canvas.getContext("2d");
 
- function wrapLines(t,size,maxWidth,weight=900){
+ const W=1080;
+ canvas.width=W;
+ canvas.height=3000;
 
-  ctx.font=`${weight} ${size}px Montserrat,Arial`;
+ function wrapText(text,maxWidth,font){
 
-  const lines=[];
+ ctx.font=font;
 
-  let line="";
+ let lines=[];
+ let line="";
 
-  t.split(" ").forEach(word=>{
+ text.split(/\s+/).forEach(word=>{
 
-   const next=line?line+" "+word:word;
+ const test=line?line+" "+word:word;
 
-   if(ctx.measureText(next).width>maxWidth&&line){
+ if(ctx.measureText(test).width>maxWidth&&line){
+ lines.push(line);
+ line=word;
+ }else{
+ line=test;
+ }
+ });
 
-    lines.push(line);
-
-    line=word;
-
-   }else{
-
-    line=next;
-   }
-  });
-
-  if(line)lines.push(line);
-
-  return lines;
+ if(line)lines.push(line);
+ return lines;
  }
 
- const headlineLines=wrapLines(
-  r.headline,48,900
+ const analysisLines=wrapText(
+ d.summary,900,"30px Arial"
  );
 
- const maxGoals=Math.max(
-  r.bjk.length,
-  r.gs.length,
-  1
+ const jokeLines=wrapText(
+ d.joke,900,"bold 30px Arial"
  );
 
- const maxAssists=Math.max(
-  r.bjk.filter(g=>g.assist).length,
-  r.gs.filter(g=>g.assist).length,
-  1
- );
+ const analysisHeight=
+ analysisLines.length*43+jokeLines.length*43+100;
 
- const headlineTop=545;
+ const eventsHeight=Math.max(1,d.events.length)*104;
 
- const panelsTop=headlineTop+
-  headlineLines.length*60+70;
-
- const goalsY=panelsTop+130;
-
- const assistsY=goalsY+
-  maxGoals*64+100;
-
- const panelBottom=assistsY+
-  maxAssists*64+25;
-
- const H=panelBottom+145;
+ const H=830+analysisHeight+eventsHeight;
 
  canvas.height=H;
 
  const bg=ctx.createLinearGradient(0,0,W,H);
 
- bg.addColorStop(0,"#510d27");
- bg.addColorStop(.48,"#10070d");
- bg.addColorStop(1,"#310b1c");
+ bg.addColorStop(0,"#650019");
+ bg.addColorStop(.35,"#18070d");
+ bg.addColorStop(1,"#090607");
 
  ctx.fillStyle=bg;
-
- ctx.fillRect(0,0,W,H);
-
- const glow=ctx.createRadialGradient(
-  540,50,10,540,50,750
- );
-
- glow.addColorStop(0,"#9b365d55");
- glow.addColorStop(1,"#00000000");
-
- ctx.fillStyle=glow;
-
  ctx.fillRect(0,0,W,H);
 
  const gold=ctx.createLinearGradient(0,0,W,0);
 
- gold.addColorStop(0,"#9b7028");
- gold.addColorStop(.5,"#fff0b5");
- gold.addColorStop(1,"#d4af37");
+ gold.addColorStop(0,"#9c681c");
+ gold.addColorStop(.5,"#ffe5a0");
+ gold.addColorStop(1,"#b7832d");
 
  ctx.strokeStyle=gold;
- ctx.lineWidth=3;
-
+ ctx.lineWidth=5;
  ctx.strokeRect(25,25,W-50,H-50);
 
- ctx.strokeStyle="#d4af3730";
- ctx.lineWidth=1;
+ function center(text,y,size,color,bold=true){
 
- ctx.strokeRect(37,37,W-74,H-74);
-
- function text(
-  t,x,y,size,color,weight=700,align="center"
- ){
-
-  ctx.font=`${weight} ${size}px Montserrat,Arial`;
-
-  ctx.textAlign=align;
-
-  ctx.fillStyle=color;
-
-  ctx.fillText(String(t),x,y);
+ ctx.textAlign="center";
+ ctx.fillStyle=color;
+ ctx.font=`${bold?"bold ":""}${size}px Arial`;
+ ctx.fillText(text,W/2,y);
  }
 
- function center(t,y,size,color,weight=700){
+ function left(text,x,y,size,color,bold=false){
 
-  text(t,W/2,y,size,color,weight);
+ ctx.textAlign="left";
+ ctx.fillStyle=color;
+ ctx.font=`${bold?"bold ":""}${size}px Arial`;
+ ctx.fillText(text,x,y);
  }
 
- function line(y){
+ center("★ ★ ★ ★ ★",95,38,"#ffd36b");
+ center("GSHD KAHİN",170,66,"#ffe3a0");
+ center("4 ARALIK 2026 • 20:00",220,26,"#ffffff");
+ center("RAMS PARK",260,26,"#ffd36b");
 
-  ctx.strokeStyle="#d4af3740";
+ ctx.fillStyle="#ffffff0c";
+ ctx.fillRect(60,300,960,240);
 
-  ctx.lineWidth=2;
+ center("GALATASARAY — RİZESPOR",355,38,"#ffffff");
+ center(`${d.h} - ${d.a}`,465,112,"#ffd36b");
+ center(d.title,515,30,"#ffe4a0");
 
-  ctx.beginPath();
+ let y=600;
 
-  ctx.moveTo(75,y);
+ left("MAÇ ANALİZİ",80,y,30,"#ffd36b",true);
 
-  ctx.lineTo(W-75,y);
+ y+=55;
 
-  ctx.stroke();
- }
-
- center("GSHD VIP",105,52,gold,900);
-
- center(
-  "DERBİ ÖZEL • SKOR TAHMİNİ",
-  155,23,"#c9ad83",700
- );
-
- center(
-  "TÜPRAŞ STADYUMU • 30.11.2026",
-  195,20,"#ffffff",500
- );
-
- text("BEŞİKTAŞ",280,275,35,"#ffffff",900);
-
- text("GALATASARAY",800,275,35,gold,900);
-
- text(String(r.h),280,435,155,"#ffffff",900);
-
- text(String(r.a),800,435,155,gold,900);
-
- center(":",410,65,"#b99a66");
-
- line(470);
-
- center("DERBİ MANŞETİ",510,22,"#d4af37",800);
-
- headlineLines.forEach((t,i)=>{
-
-  center(
-   t,
-   headlineTop+30+i*60,
-   48,
-   gold,
-   900
-  );
+ analysisLines.forEach(line=>{
+ left(line,80,y,30,"#ffffff");
+ y+=43;
  });
 
- const panelW=475;
+ y+=18;
 
- const panelH=panelBottom-panelsTop;
-
- [55,550].forEach(x=>{
-
-  ctx.fillStyle="#ffffff06";
-
-  ctx.fillRect(x,panelsTop,panelW,panelH);
-
-  ctx.strokeStyle="#d4af3745";
-
-  ctx.lineWidth=2;
-
-  ctx.strokeRect(x,panelsTop,panelW,panelH);
+ jokeLines.forEach(line=>{
+ left(line,80,y,30,"#ffd36b",true);
+ y+=43;
  });
 
- function drawList(goals,x,y,type){
+ y+=45;
 
-  const list=type==="assist"
-   ?goals.filter(g=>g.assist)
-   :goals;
+ left("GOLLER VE ASİSTLER",80,y,30,"#ffd36b",true);
 
-  if(!list.length){
+ y+=35;
 
-   text(
-    type==="assist"?"Asist yok":"Gol yok",
-    x+25,y,24,"#b6a3ad",500,"left"
-   );
-
-   return;
-  }
-
-  list.forEach((g,i)=>{
-
-   const rowY=y+i*64;
-
-   ctx.fillStyle="#ffffff08";
-
-   ctx.fillRect(
-    x+10,rowY-35,panelW-20,51
-   );
-
-   text(
-    g.minute+"'",
-    x+23,rowY,
-    25,gold,800,"left"
-   );
-
-   const name=type==="assist"
-    ?g.assist:g.scorer;
-
-   let size=25;
-
-   ctx.font=`600 ${size}px Montserrat,Arial`;
-
-   while(
-    ctx.measureText(name).width>350&&size>14
-   ){
-
-    size--;
-
-    ctx.font=`600 ${size}px Montserrat,Arial`;
-   }
-
-   text(
-    name,x+100,rowY,
-    size,"#ffffff",600,"left"
-   );
-  });
+ if(!d.events.length){
+ left("Karşılaşmada gol olmadı.",80,y+50,30,"#ffffff");
+ y+=104;
  }
 
- [r.bjk,r.gs].forEach((goals,i)=>{
+ d.events.forEach(e=>{
 
-  const x=i===0?55:550;
+ ctx.fillStyle="#ffffff09";
+ ctx.fillRect(70,y,940,92);
 
-  text(
-   i===0?"BEŞİKTAŞ":"GALATASARAY",
-   x+237,
-   panelsTop+45,
-   26,
-   i===0?"#ffffff":gold,
-   900
-  );
+ ctx.fillStyle=e.side==="home"?"#d00030":"#23b781";
+ ctx.fillRect(70,y,6,92);
 
-  text(
-   "GOLLER",
-   x+237,
-   goalsY-50,
-   22,gold,800
-  );
+ left(minuteText(e.minute)+"'",95,y+37,30,"#ffd36b",true);
 
-  drawList(goals,x,goalsY,"goal");
+ left(e.scorer,205,y+36,30,"#ffffff",true);
 
-  text(
-   "ASİSTLER",
-   x+237,
-   assistsY-50,
-   22,gold,800
-  );
+ left(
+ e.assist==="Asistsiz gol"
+ ?e.assist
+ :"Asist: "+e.assist,
+ 205,y+73,25,"#d8c9cd"
+ );
 
-  drawList(goals,x,assistsY,"assist");
+ ctx.textAlign="right";
+ ctx.fillStyle="#ffd36b";
+ ctx.font="bold 30px Arial";
+ ctx.fillText(e.score,985,y+42);
+
+ y+=104;
  });
 
- center(
-  "Eğlence amaçlı kurgusal skor tahmini",
-  H-90,19,"#b09ba5",500
- );
+ y+=25;
 
- center(
-  "WEAREGALA • GSHD VIP",
-  H-48,26,gold,900
- );
+ d.stats.forEach((s,i)=>{
 
- const blob=await new Promise(resolve=>
+ const x=70+i*318;
 
-  canvas.toBlob(resolve,"image/png")
+ ctx.fillStyle="#ffffff0c";
+ ctx.fillRect(x,y,304,85);
 
- );
+ ctx.textAlign="center";
+ ctx.font="bold 28px Arial";
+ ctx.fillStyle="#ffd36b";
+ ctx.fillText(s.value,x+152,y+34);
+
+ ctx.font="22px Arial";
+ ctx.fillStyle="#ffffff";
+ ctx.fillText(s.label,x+152,y+65);
+ });
+
+ center("GSHD KAHİN • Eğlence amaçlı tahmin",H-55,23,"#d8bd86");
+
+ return canvas;
+}
+
+function downloadBlob(blob){
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+
+ a.href=url;
+ a.download=`GSHD-KAHIN-${current.h}-${current.a}.png`;
+
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
+function saveImage(){
+
+ if(!current)return;
+
+ const canvas=createImage();
+
+ canvas.toBlob(blob=>{
 
  if(!blob){
-
-  throw new Error("PNG oluşturulamadı.");
+ toast("Görsel oluşturulamadı.");
+ return;
  }
 
- return new File(
+ downloadBlob(blob);
 
-  [blob],
+ toast("Görsel indirmeye hazırlandı.");
 
-  `GSHD-BJK-${r.h}-${r.a}-GS.png`,
-
-  {type:"image/png"}
-
- );
+ },"image/png");
 }
 
-/* PNG ÖNBELLEĞİ */
+function shareText(){
 
-function preparePoster(){
+ const d=current;
 
- if(posterFile){
+ return `🔮 GSHD KAHİN
 
-  return Promise.resolve(posterFile);
- }
+Galatasaray ${d.h} - ${d.a} Rizespor
 
- if(posterPromise){
+${d.joke}
 
-  return posterPromise;
- }
+Sen de skorunu tahmin et!
+#GSHD #Galatasaray`;
+}
 
- const current=result;
+// X GÖNDERİ PAYLAŞIMI
 
- posterPromise=createPoster(current)
- .then(file=>{
+function shareX(){
 
-  if(result!==current){
+ if(!current)return;
 
-   return file;
-  }
+ const url=
+ "https://twitter.com/intent/tweet?text="+
+ encodeURIComponent(shareText())+
+ "&url="+encodeURIComponent(location.href);
 
-  posterFile=file;
+ window.open(url,"_blank","noopener");
+}
 
-  if(posterURL){
+// X DM PAYLAŞIMI
 
-   URL.revokeObjectURL(posterURL);
-  }
+function shareDM(){
 
-  posterURL=URL.createObjectURL(file);
+ if(!current)return;
 
-  return file;
+ const text=shareText()+"\n"+location.href;
 
- }).catch(error=>{
+ const win=window.open("https://x.com/messages","_blank");
 
-  if(result===current){
+ if(win)win.opener=null;
 
-   posterPromise=null;
-  }
+ if(navigator.clipboard){
 
-  throw error;
+ navigator.clipboard.writeText(text).then(()=>{
+ toast("Tahmin kopyalandı. DM'ye yapıştırabilirsin.");
+ }).catch(()=>{
+ toast("X mesajlarından tahminini paylaşabilirsin.");
  });
 
- return posterPromise;
+ }else{
+ toast("X mesajlarından tahminini paylaşabilirsin.");
+ }
 }
 
-/* PNG İNDİRME */
+// TELEFONUN DOĞAL GÖRSEL PAYLAŞIM MENÜSÜ
 
-async function downloadResult(){
+async function shareImage(){
 
- if(!result)return;
+ if(!current)return;
 
- const button=$("downloadButton");
+ const canvas=createImage();
 
- button.disabled=true;
+ const blob=await new Promise(resolve=>{
+ canvas.toBlob(resolve,"image/png");
+ });
 
- button.textContent="GÖRSEL HAZIRLANIYOR...";
+ if(!blob){
+ toast("Görsel oluşturulamadı.");
+ return;
+ }
+
+ const file=new File(
+ [blob],
+ "GSHD-KAHIN.png",
+ {type:"image/png"}
+ );
+
+ if(navigator.share&&navigator.canShare&&
+ navigator.canShare({files:[file]})){
 
  try{
 
-  const file=await preparePoster();
+ await navigator.share({
+ files:[file],
+ title:"GSHD KAHİN",
+ text:shareText()
+ });
 
-  const url=URL.createObjectURL(file);
-
-  const link=document.createElement("a");
-
-  link.href=url;
-
-  link.download=file.name;
-
-  document.body.appendChild(link);
-
-  link.click();
-
-  link.remove();
-
-  setTimeout(()=>URL.revokeObjectURL(url),15000);
-
-  toast("PNG indirme isteği gönderildi.");
+ return;
 
  }catch(e){
+ if(e.name==="AbortError")return;
+ }
 
-  toast("Görsel hazırlanamadı.");
+ }
 
- }finally{
+ if(previewURL)URL.revokeObjectURL(previewURL);
 
-  button.disabled=false;
+ previewURL=URL.createObjectURL(blob);
 
-  button.textContent="GÖRSELİ İNDİR";
+ $("previewImage").src=previewURL;
+ $("preview").classList.add("show");
+
+ toast("Görseli indirip istediğin yerde paylaşabilirsin.");
+}
+
+function downloadPreview(){
+
+ if(!previewURL)return;
+
+ const a=document.createElement("a");
+
+ a.href=previewURL;
+ a.download="GSHD-KAHIN.png";
+
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+}
+
+// ALTIN PARÇACIKLAR VE KONFETİ
+
+const fx=$("particles");
+const ctx=fx.getContext("2d");
+
+let W,H;
+let confetti=[];
+let sparks=[];
+
+function resize(){
+ W=fx.width=innerWidth;
+ H=fx.height=innerHeight;
+}
+
+resize();
+addEventListener("resize",resize);
+
+for(let i=0;i<40;i++){
+ sparks.push({
+ x:Math.random()*W,
+ y:Math.random()*H,
+ r:Math.random()*1.8+.3,
+ v:Math.random()*.5+.15
+ });
+}
+
+function celebrate(){
+
+ for(let i=0;i<150;i++){
+
+ confetti.push({
+ x:W/2,
+ y:H*.35,
+ vx:(Math.random()-.5)*16,
+ vy:-Math.random()*12-2,
+ r:rand(3,7),
+ color:pick(["#ffd36b","#d00030","#fff0b0"]),
+ life:rand(90,170),
+ angle:Math.random()*6
+ });
+
  }
 }
 
-/* TELEGRAM VE X DM PAYLAŞIMI */
+function animate(){
 
-async function sharePoster(target){
+ ctx.clearRect(0,0,W,H);
 
- if(!result)return;
+ sparks.forEach(p=>{
 
- $("shareTitle").textContent=
+ p.y-=p.v;
 
-  target==="telegram"
-  ?"TELEGRAM"
-  :"𝕏 / DM";
-
- $("shareHint").textContent=
-  "Görsel hazırlanıyor...";
-
- $("posterPreview").hidden=true;
-
- $("openApp").href=
-
-  target==="telegram"
-  ?"https://web.telegram.org/"
-  :"https://x.com/messages";
-
- $("openApp").textContent=
-
-  target==="telegram"
-  ?"TELEGRAM'I AÇ"
-  :"𝕏 MESAJLARI AÇ";
-
- $("sharePanel").classList.add("show");
-
- try{
-
-  await preparePoster();
-
-  $("posterPreview").src=posterURL;
-
-  $("posterPreview").hidden=false;
-
-  $("shareHint").textContent=
-
-   target==="telegram"
-
-   ?"Görseli paylaş butonuna bas. Telegram'ı seçerek istediğin gruba gönder."
-
-   :"Görseli paylaş butonuna bas. X destekliyorsa kişi veya DM grubu seçebilirsin.";
-
- }catch(e){
-
-  $("shareHint").textContent=
-   "Görsel hazırlanamadı. Tekrar deneyebilirsin.";
- }
-}
-
-async function nativeShare(){
-
- if(!result)return;
-
- if(!posterFile){
-
-  try{
-
-   await preparePoster();
-
-   toast("Görsel hazır. Paylaş butonuna tekrar bas.");
-
-  }catch(e){
-
-   toast("Görsel hazırlanamadı.");
-  }
-
-  return;
+ if(p.y<0){
+ p.y=H;
+ p.x=Math.random()*W;
  }
 
- const data={files:[posterFile]};
+ ctx.beginPath();
+ ctx.fillStyle="#ffd36b65";
+ ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ ctx.fill();
 
- if(navigator.share&&navigator.canShare){
+ });
 
-  try{
+ confetti=confetti.filter(p=>p.life>0);
 
-   if(navigator.canShare(data)){
+ confetti.forEach(p=>{
 
-    await navigator.share(data);
+ p.x+=p.vx;
+ p.y+=p.vy;
+ p.vy+=.14;
+ p.angle+=.1;
+ p.life--;
 
-    return;
-   }
+ ctx.save();
+ ctx.translate(p.x,p.y);
+ ctx.rotate(p.angle);
+ ctx.globalAlpha=Math.min(1,p.life/25);
+ ctx.fillStyle=p.color;
+ ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.5);
+ ctx.restore();
 
-  }catch(e){
+ });
 
-   if(e.name==="AbortError")return;
-  }
- }
-
- $("shareHint").textContent=
-  "Bu tarayıcı doğrudan görsel paylaşımını desteklemiyor. PNG olarak kaydet ve uygulama bağlantısından sohbetine gönder.";
-
- await downloadResult();
+ requestAnimationFrame(animate);
 }
 
-function closeShare(){
-
- $("sharePanel").classList.remove("show");
-}
-
-/* BİLDİRİMLER */
-
-function toast(message){
-
- const old=document.querySelector(".toast");
-
- if(old)old.remove();
-
- const el=document.createElement("div");
-
- el.className="toast";
-
- el.textContent=message;
-
- document.body.appendChild(el);
-
- setTimeout(()=>el.remove(),3500);
-}
-
-/* YENİDEN TAHMİN */
-
-function restart(){
-
- $("overlay").classList.remove("show");
-
- closeShare();
-
- document.body.style.overflow="";
-
- $("predict").disabled=false;
-
- $("predict").textContent="DERBİYİ TAHMİN ET";
-
- $("progress").style.width="0";
-
- if(posterURL){
-
-  URL.revokeObjectURL(posterURL);
- }
-
- $("posterPreview").removeAttribute("src");
-
- posterFile=null;
- posterURL=null;
- posterPromise=null;
- result=null;
- busy=false;
-
- startRolling();
-}
-
-startRolling();
+animate();
 
 </script>
-
 </body>
 </html>
