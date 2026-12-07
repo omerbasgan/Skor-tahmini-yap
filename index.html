@@ -1,46 +1,38 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>WeAreGala | Skor Tahmini</title>
+<title>WeAreGala | Tahmin</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 
 <style>
 *{
+ box-sizing:border-box;
  margin:0;
  padding:0;
- box-sizing:border-box;
  -webkit-tap-highlight-color:transparent;
 }
 
 :root{
  --gold:#b78a2d;
- --goldlight:#ffe7a0;
  --red:#b00028;
- --dark:#272019;
- --line:#e8d7ad;
+ --dark:#292119;
+ --line:#e6d2a3;
 }
 
 body{
- min-height:100vh;
- background:#ffffff;
+ background:#fff;
  color:var(--dark);
+ min-height:100vh;
  font-family:Inter,Arial,sans-serif;
 }
 
-button{
- font:inherit;
- cursor:pointer;
-}
-
-[hidden]{
- display:none!important;
-}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
 
 .app{
  width:min(800px,94%);
@@ -52,121 +44,93 @@ button{
  display:flex;
  align-items:center;
  justify-content:space-between;
- margin-bottom:20px;
+ margin-bottom:18px;
 }
 
 .brand{
- font-size:25px;
+ font-size:26px;
  font-weight:900;
  letter-spacing:-1.5px;
- color:#a67a27;
+ color:var(--gold);
 }
 
-.brand span{
- color:#c00029;
-}
+.brand span{color:var(--red)}
 
 .sound{
  width:45px;
  height:45px;
- display:grid;
- place-items:center;
  border-radius:50%;
- background:#fff9eb;
- border:1px solid #dcc181;
- color:#9a7023;
-}
-
-.sound svg{
- width:22px;
- height:22px;
+ background:#fff8e6;
+ color:#997021;
+ border:1px solid var(--line);
+ font-size:21px;
 }
 
 .poster{
- position:relative;
- overflow:hidden;
- padding:28px 16px;
- border:1px solid #dfc68c;
+ padding:25px 15px;
+ border:1px solid var(--line);
  border-radius:28px;
- background:
- radial-gradient(ellipse at top,#fff4d5,transparent 45%),
- linear-gradient(145deg,#fff 40%,#fffaf0);
- box-shadow:0 15px 50px #ac84221a;
-}
-
-.poster:before{
- content:"";
- position:absolute;
- top:0;
- left:10%;
- right:10%;
- height:3px;
- background:linear-gradient(90deg,transparent,#e7ba55,transparent);
+ background:radial-gradient(ellipse at top,#fff0c9,transparent 50%),linear-gradient(145deg,#fff,#fffaf0);
+ box-shadow:0 15px 40px #b78a2d19;
 }
 
 .flag{
- position:relative;
  width:180px;
  height:120px;
- margin:0 auto 24px;
- border-radius:12px;
+ margin:0 auto 22px;
+ border-radius:9px;
  overflow:hidden;
- box-shadow:0 12px 25px #a0000028;
+ box-shadow:0 10px 25px #a0000025;
 }
 
-.flag img,
-.flag svg{
- display:block;
+.flag img,.flag svg{
  width:100%;
  height:100%;
+ display:block;
  object-fit:cover;
 }
 
 .flag.fallback{
+ animation:wave 2.4s ease-in-out infinite;
  transform-origin:left center;
- animation:flagWave 2.5s ease-in-out infinite;
 }
 
-@keyframes flagWave{
- 0%,100%{
-  transform:perspective(400px) rotateY(-12deg) skewY(-3deg);
- }
- 50%{
-  transform:perspective(400px) rotateY(14deg) skewY(3deg);
- }
+@keyframes wave{
+ 0%,100%{transform:perspective(300px) rotateY(-12deg) skewY(-3deg)}
+ 50%{transform:perspective(300px) rotateY(14deg) skewY(3deg)}
 }
 
 .eyebrow{
  text-align:center;
- color:#9c7425;
  font-size:10px;
  font-weight:900;
+ color:#a17a2b;
  letter-spacing:3px;
 }
 
 h1{
- margin:12px 0 8px;
  font-size:clamp(25px,6vw,42px);
  text-align:center;
  font-weight:900;
  letter-spacing:-1.5px;
+ margin:12px 0;
 }
 
 .subtitle{
  text-align:center;
  font-size:11px;
- font-weight:700;
- letter-spacing:1.5px;
  line-height:1.9;
- color:#8f8068;
+ letter-spacing:1.5px;
+ color:#8d806b;
+ font-weight:700;
 }
 
 .stars{
  text-align:center;
  color:#c89c36;
- letter-spacing:7px;
  font-size:24px;
- margin:18px 0;
+ letter-spacing:7px;
+ margin:17px 0;
 }
 
 .match{
@@ -176,67 +140,49 @@ h1{
 }
 
 .team{
- position:relative;
- overflow:hidden;
+ padding:20px 4px;
+ border:1px solid var(--line);
  background:#fff;
- border:1px solid #e7d5ad;
  border-radius:20px;
  text-align:center;
- padding:20px 4px;
- box-shadow:0 7px 20px #b18c2110;
+ overflow:hidden;
 }
 
-.team.aek{
- border-top:5px solid #e4b600;
-}
-
-.team.gs{
- border-top:5px solid #b00028;
-}
+.team.aek{border-top:5px solid #dfb500}
+.team.gs{border-top:5px solid var(--red)}
 
 .teamname{
- font-size:clamp(13px,3.6vw,23px);
+ font-size:clamp(13px,3.5vw,23px);
  font-weight:900;
 }
 
-.gs .teamname{
- color:#b00028;
-}
+.gs .teamname{color:var(--red)}
 
 .score{
  font-family:Orbitron,Arial,sans-serif;
- font-size:clamp(65px,16vw,108px);
- font-weight:900;
+ font-size:clamp(65px,16vw,110px);
+ line-height:1.5;
  color:#a77b29;
- line-height:1.6;
- font-variant-numeric:tabular-nums;
+ font-weight:900;
 }
 
-.gs .score{
- color:#b00028;
-}
+.gs .score{color:var(--red)}
 
 .location{
- color:#a39680;
- font-size:9px;
- font-weight:800;
+ font-size:10px;
  letter-spacing:2px;
+ font-weight:700;
+ color:#a39782;
 }
 
 .rolling{
- animation:rolling .13s linear infinite;
+ animation:rolling .12s linear infinite;
  filter:blur(1px);
 }
 
 @keyframes rolling{
- 0%{
-  transform:translateY(-8px);
-  opacity:.6;
- }
- 100%{
-  transform:translateY(8px);
-  opacity:1;
- }
+ from{transform:translateY(-8px);opacity:.6}
+ to{transform:translateY(8px);opacity:1}
 }
 
 .locked{
@@ -244,121 +190,110 @@ h1{
 }
 
 @keyframes locked{
- 50%{
-  transform:scale(1.22);
- }
+ 50%{transform:scale(1.2)}
 }
 
 .result{
  margin-top:15px;
- padding:15px 10px;
- background:#f5e9cc;
- color:#8b641c;
+ padding:15px 8px;
+ border-radius:12px;
  text-align:center;
  font-size:12px;
  font-weight:900;
- border-radius:12px;
- letter-spacing:.5px;
+ color:#90651b;
+ background:#f6e8c6;
 }
 
 .result.win{
- background:linear-gradient(110deg,#9b001f,#d00030);
+ background:linear-gradient(110deg,#95001f,#d00030);
  color:#fff;
 }
 
 .section{
  margin-top:16px;
- padding:16px;
- background:#fff;
- border:1px solid #e8d8b5;
+ border:1px solid var(--line);
  border-radius:18px;
+ padding:15px;
+ background:#fff;
 }
 
 .section h2{
- margin-bottom:13px;
- color:#9c7426;
  font-size:12px;
- font-weight:900;
  letter-spacing:1.5px;
+ color:#9c7426;
+ margin-bottom:12px;
 }
 
 .goal{
  display:flex;
  align-items:center;
- gap:10px;
+ gap:9px;
  padding:12px 0;
  border-bottom:1px solid #f0e8d8;
 }
 
-.goal:last-child{
- border-bottom:0;
-}
+.goal:last-child{border:0}
 
 .minute{
  min-width:35px;
- font-size:14px;
- color:#a77b29;
  font-weight:900;
+ color:#a77b29;
+ font-size:14px;
 }
 
-.player{
- flex:1;
- min-width:0;
-}
+.player{flex:1;min-width:0}
 
 .player b{
  display:block;
- font-size:12px;
- font-weight:800;
+ font-size:13px;
 }
 
 .player small{
  display:block;
- margin-top:5px;
+ margin-top:4px;
  font-size:11px;
  color:#958873;
 }
 
 .tag{
  font-size:10px;
- padding:6px 9px;
  font-weight:900;
- background:#f6e9bd;
+ padding:6px 9px;
  border-radius:7px;
+ background:#f6e9bd;
 }
 
 .tag.gala{
+ color:var(--red);
  background:#ffedf0;
- color:#b00028;
 }
 
 .analysisBox{
- border:1px solid #d6b55e;
- background:linear-gradient(145deg,#fff,#fff5d8);
+ background:linear-gradient(145deg,#fff,#fff4d3);
+ border-color:#d4b15c;
 }
 
 .analysis{
  font-size:15px;
  font-weight:700;
+ line-height:1.8;
  color:#62451a;
- line-height:1.85;
 }
 
 .footer{
- margin-top:25px;
  text-align:center;
+ color:var(--gold);
  font-size:14px;
- color:#b78a2d;
  font-weight:900;
  letter-spacing:3px;
+ margin-top:24px;
 }
 
 .note{
  text-align:center;
- color:#a39782;
  font-size:10px;
+ color:#a39782;
  margin-top:8px;
- line-height:1.6;
 }
 
 .actions{
@@ -369,24 +304,13 @@ h1{
 }
 
 .btn{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:7px;
- border:1px solid #ddc58e;
- background:#fff;
- color:#8b631e;
+ padding:16px 6px;
  border-radius:14px;
- padding:16px 5px;
+ border:1px solid var(--line);
+ background:white;
+ color:#8b631e;
  font-size:11px;
  font-weight:900;
- transition:transform .15s,opacity .2s;
-}
-
-.btn svg{
- width:18px;
- height:18px;
- flex-shrink:0;
 }
 
 .primary{
@@ -394,9 +318,9 @@ h1{
  padding:21px 10px;
  border:0;
  background:linear-gradient(110deg,#94651a,#d4ab54,#a57521);
- color:#fff;
+ color:white;
  font-size:15px;
- letter-spacing:1.8px;
+ letter-spacing:1.5px;
  box-shadow:0 8px 25px #ac842233;
 }
 
@@ -406,67 +330,58 @@ h1{
 }
 
 @keyframes pulse{
- 50%{
-  box-shadow:0 0 25px #b0002855;
- }
+ 50%{box-shadow:0 0 25px #b0002855}
 }
 
 .x{
- background:#141414;
+ background:#151515;
  color:white;
  border:0;
 }
 
-button:disabled{
- opacity:.4;
- cursor:default;
-}
-
-button:active:not(:disabled){
- transform:scale(.97);
-}
+button:disabled{opacity:.4}
+button:active:not(:disabled){transform:scale(.97)}
 
 .toast{
  position:fixed;
  bottom:25px;
  left:50%;
  transform:translateX(-50%);
- z-index:500;
  background:#292119;
  color:white;
- border-radius:13px;
  padding:15px 18px;
+ border-radius:13px;
  font-size:12px;
  line-height:1.7;
  width:max-content;
  max-width:90%;
- box-shadow:0 10px 30px #0003;
+ z-index:1000;
 }
 
 .modal{
  position:fixed;
  inset:0;
- z-index:600;
- background:#000c;
+ background:#000d;
  display:flex;
  align-items:center;
  justify-content:center;
- padding:15px;
+ padding:12px;
+ z-index:2000;
 }
 
 .modalbox{
- width:min(520px,100%);
- max-height:94vh;
+ width:min(850px,100%);
+ max-height:96vh;
  overflow:auto;
- padding:16px;
+ padding:12px;
  background:white;
- border-radius:22px;
+ border-radius:20px;
 }
 
 .modalbox img{
  display:block;
  width:100%;
- max-height:68vh;
+ aspect-ratio:4/3;
  object-fit:contain;
 }
 
@@ -475,62 +390,64 @@ button:active:not(:disabled){
  margin-top:10px;
 }
 
+.previewLabel{
+ text-align:center;
+ font-size:11px;
+ color:#987021;
+ font-weight:800;
+ margin:10px;
+}
+
 .confetti{
  position:fixed;
  top:-20px;
- z-index:400;
  width:9px;
  height:15px;
+ z-index:500;
  pointer-events:none;
  animation:fall 3s linear forwards;
 }
 
 @keyframes fall{
- to{
-  transform:translateY(110vh) rotate(800deg);
-  opacity:0;
- }
+ to{transform:translateY(110vh) rotate(800deg);opacity:0}
 }
 
 #intro{
  position:fixed;
  inset:0;
+ background:white;
  z-index:9999;
  display:flex;
+ flex-direction:column;
  align-items:center;
  justify-content:center;
- flex-direction:column;
- background:#fff;
- animation:introOut .6s 1.8s forwards;
+ animation:introOut .6s 1.7s forwards;
  pointer-events:none;
 }
 
 .introLogo{
  font-size:clamp(35px,9vw,65px);
  font-weight:900;
+ color:var(--gold);
  letter-spacing:-3px;
- color:#b78a2d;
- animation:introIn .8s ease;
 }
 
-.introLogo span{
- color:#b00028;
-}
+.introLogo span{color:var(--red)}
 
 .introText{
- margin-top:12px;
  font-size:10px;
  letter-spacing:4px;
- color:#987021;
  font-weight:800;
+ color:#987021;
+ margin-top:12px;
 }
 
 .loader{
  width:160px;
  height:3px;
+ background:#f0e4c6;
  margin-top:25px;
  border-radius:10px;
- background:#f0e4c6;
  overflow:hidden;
 }
 
@@ -538,7 +455,6 @@ button:active:not(:disabled){
  content:"";
  display:block;
  height:100%;
- width:100%;
  background:linear-gradient(90deg,#a00028,#e4b94e);
  transform-origin:left;
  animation:load 1.7s linear;
@@ -549,40 +465,23 @@ button:active:not(:disabled){
  to{transform:scaleX(1)}
 }
 
-@keyframes introIn{
- from{opacity:0;transform:scale(.85)}
- to{opacity:1;transform:scale(1)}
-}
-
 @keyframes introOut{
  to{opacity:0;visibility:hidden}
 }
 
 @media(min-width:700px){
- .poster{
-  padding:32px;
- }
- .actions{
-  grid-template-columns:repeat(4,1fr);
- }
+ .poster{padding:30px}
+ .actions{grid-template-columns:repeat(4,1fr)}
 }
 
 @media(orientation:landscape) and (max-height:600px){
- .app{
-  width:min(850px,95%);
- }
- .flag{
-  width:130px;
-  height:87px;
- }
- .score{
-  font-size:70px;
- }
+ .flag{width:120px;height:80px}
+ .score{font-size:65px}
 }
 
 @media(prefers-reduced-motion:reduce){
  .rolling,.locked,.stop,.flag.fallback{
-  animation:none;
+  animation:none
  }
 }
 </style>
@@ -596,39 +495,23 @@ button:active:not(:disabled){
  <div class="loader"></div>
 </div>
 
-<audio id="music"
- autoplay
- loop
- preload="auto"
- src="https://www.mp3indirdur.info/mp3/indirdurArsiv333/Kirac/Turk-Marslari/Kirac-Izmir-Marsi.mp3">
+<audio id="music" autoplay loop preload="auto"
+src="https://www.mp3indirdur.info/mp3/indirdurArsiv333/Kirac/Turk-Marslari/Kirac-Izmir-Marsi.mp3">
 </audio>
 
 <div class="app">
 
  <div class="top">
   <div class="brand">WeAre<span>Gala.</span></div>
-
   <button class="sound" id="sound"
-   aria-label="Müziği aç veya kapat">
-
-   <svg viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2"
-    stroke-linecap="round" stroke-linejoin="round">
-    <path d="M9 18V5l12-2v13"/>
-    <ellipse cx="6" cy="18" rx="3" ry="2"/>
-    <ellipse cx="18" cy="16" rx="3" ry="2"/>
-   </svg>
-
-  </button>
+   aria-label="Müzik aç veya kapat">♫</button>
  </div>
 
- <div class="poster" id="poster">
+ <div class="poster">
 
   <div class="flag fallback" id="flag"></div>
 
-  <div class="eyebrow">
-   EUROPEAN NIGHT • 2026
-  </div>
+  <div class="eyebrow">EUROPEAN NIGHT • 2026</div>
 
   <h1>WeAreGala Tahmin</h1>
 
@@ -664,19 +547,13 @@ button:active:not(:disabled){
    <div id="goals"></div>
   </div>
 
-  <div class="section analysisBox"
-   id="analysisBox" hidden>
-
+  <div class="section analysisBox" id="analysisBox" hidden>
    <h2>🇹🇷 MAÇ ANALİZİ</h2>
    <div class="analysis" id="analysis"></div>
-
   </div>
 
   <div class="footer">WEAREGALA</div>
-
-  <div class="note">
-   Hedefimiz Avrupa • Eğlence amaçlı skor simülasyonu
-  </div>
+  <div class="note">Hedefimiz Avrupa • Eğlence amaçlı skor simülasyonu</div>
 
  </div>
 
@@ -687,21 +564,11 @@ button:active:not(:disabled){
   </button>
 
   <button class="btn" id="preview" disabled>
-   <svg viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2">
-    <rect x="3" y="3" width="18" height="18" rx="3"/>
-    <circle cx="8" cy="8" r="2"/>
-    <path d="m3 17 6-6 5 5 3-3 4 4"/>
-   </svg>
-   EKRAN GÖRÜNTÜSÜ
+   ▣ EKRAN GÖRÜNTÜSÜ
   </button>
 
   <button class="btn" id="download" disabled>
-   <svg viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2">
-    <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
-   </svg>
-   GÖRSELİ İNDİR
+   ↓ GÖRSELİ İNDİR
   </button>
 
   <button class="btn x" id="shareX" disabled>
@@ -709,12 +576,7 @@ button:active:not(:disabled){
   </button>
 
   <button class="btn" id="shareDM" disabled>
-   <svg viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2">
-    <rect x="3" y="5" width="18" height="14" rx="2"/>
-    <path d="m3 6 9 7 9-7"/>
-   </svg>
-   DM PAYLAŞ
+   ✉ DM PAYLAŞ
   </button>
 
  </div>
@@ -724,98 +586,61 @@ button:active:not(:disabled){
 
 <div class="modal" id="modal" hidden>
  <div class="modalbox">
-  <img id="previewImage" alt="WeAreGala tahmin görseli">
-
+  <img id="previewImage" alt="4:3 tahmin afişi">
+  <div class="previewLabel">
+   4:3 • 1600 × 1200 HD
+  </div>
   <button class="btn primary" id="modalSave">
    GÖRSELİ İNDİR
   </button>
-
-  <button class="btn" id="close">
-   KAPAT
-  </button>
+  <button class="btn" id="close">KAPAT</button>
  </div>
 </div>
 
 <script>
-
 const $=id=>document.getElementById(id);
 
-// =============================
 // MÜZİK
-// =============================
 
 const music=$("music");
-
 music.volume=.55;
 
 let muted=false;
 
-const musicIcon=`
-<svg viewBox="0 0 24 24" fill="none"
-stroke="currentColor" stroke-width="2"
-stroke-linecap="round">
-<path d="M9 18V5l12-2v13"/>
-<ellipse cx="6" cy="18" rx="3" ry="2"/>
-<ellipse cx="18" cy="16" rx="3" ry="2"/>
-</svg>`;
-
-const muteIcon=`
-<svg viewBox="0 0 24 24" fill="none"
-stroke="currentColor" stroke-width="2"
-stroke-linecap="round">
-<path d="M3 9v6h4l5 4V5L7 9H3"/>
-<path d="m16 9 6 6m0-6-6 6"/>
-</svg>`;
-
 function playMusic(){
- if(!muted){
+ if(!muted&&music.paused){
   music.play().catch(()=>{});
  }
 }
 
 playMusic();
 
-document.addEventListener("pointerdown",event=>{
- if(!event.target.closest("#sound")){
-  playMusic();
- }
+document.addEventListener("pointerdown",e=>{
+ if(!e.target.closest("#sound"))playMusic();
 });
 
 $("sound").onclick=()=>{
  muted=!muted;
-
  if(muted){
   music.pause();
-  $("sound").innerHTML=muteIcon;
+  $("sound").textContent="🔇";
  }else{
   playMusic();
-  $("sound").innerHTML=musicIcon;
+  $("sound").textContent="♫";
  }
 };
 
-// =============================
 // TÜRK BAYRAĞI
-// =============================
 
 const flagSVG=`
 <svg xmlns="http://www.w3.org/2000/svg"
 viewBox="0 0 120 80">
-<defs>
- <linearGradient id="cloth">
-  <stop offset="0" stop-color="#000" stop-opacity=".15"/>
-  <stop offset=".25" stop-color="#fff" stop-opacity=".12"/>
-  <stop offset=".5" stop-color="#000" stop-opacity=".15"/>
-  <stop offset=".75" stop-color="#fff" stop-opacity=".1"/>
-  <stop offset="1" stop-color="#000" stop-opacity=".1"/>
- </linearGradient>
-</defs>
 <rect width="120" height="80" fill="#E30A17"/>
-<circle cx="40" cy="40" r="20" fill="#fff"/>
+<circle cx="40" cy="40" r="20" fill="white"/>
 <circle cx="45" cy="40" r="16" fill="#E30A17"/>
-<polygon fill="#fff"
+<polygon fill="white"
 points="61.7,40 76.8,35.1 67.5,47.9
 67.5,32.1 76.8,44.9"/>
-<rect width="120" height="80" fill="url(#cloth)"/>
 </svg>`;
 
 $("flag").innerHTML=flagSVG;
@@ -830,18 +655,9 @@ flagImage.onload=()=>{
  $("flag").classList.remove("fallback");
 };
 
-flagImage.onerror=()=>{
- $("flag").innerHTML=flagSVG;
- $("flag").classList.add("fallback");
-};
+flagImage.src="https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Turkey.gif";
 
-flagImage.src=
-"https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Turkey.gif";
-
-// =============================
-// GALATASARAY OYUNCU HAVUZU
-// İsim, gol ağırlığı, asist ağırlığı
-// =============================
+// OYUNCU HAVUZLARI
 
 const GS=[
  ["Barış Alper Yılmaz",25,15],
@@ -863,10 +679,6 @@ const GS=[
  ["Renato Nhaga",2,4]
 ];
 
-// =============================
-// AEK OYUNCU HAVUZU
-// =============================
-
 const AEK=[
  ["Luka Jović",27,8],
  ["Aboubakary Koita",16,15],
@@ -885,12 +697,9 @@ const AEK=[
  ["Stavros Pilios",4,9]
 ];
 
-// =============================
-// 30 SERT MİZAHİ MAÇ ANALİZİ
-// =============================
+// 30 MİZAHİ MAÇ ANALİZİ
 
-const jokes=[
-
+const jokes = [
  "Ege'de yüzme bilmek yetmedi! AEK, Aslan'ın gol yağmurunda sırılsıklam oldu. 🇹🇷",
 
  "Atina'dan İstanbul'a selam söylediler, Galatasaray cevabı skor tabelasında verdi!",
@@ -950,12 +759,7 @@ const jokes=[
  "Atina'da tarihi eserleri koruma altına aldılar. AEK savunmasını korumayı unutmuşlar!",
 
  "Ege'nin karşısına selam, AEK'ye futbol dersi! Aslan geldi, gördü, kazandı. 🇹🇷"
-
 ];
-
-// =============================
-// TEKRAR ETMEYEN MİZAH SİSTEMİ
-// =============================
 
 let jokePool=[];
 
@@ -965,22 +769,18 @@ try{
  );
 
  if(Array.isArray(saved)){
-  jokePool=saved.filter(i=>
+  jokePool=[...new Set(saved.filter(i=>
    Number.isInteger(i)&&i>=0&&i<jokes.length
-  );
+  ))];
  }
 }catch(e){}
 
 function nextJoke(){
-
  if(!jokePool.length){
   jokePool=jokes.map((_,i)=>i);
  }
 
- const index=Math.floor(
-  Math.random()*jokePool.length
- );
-
+ const index=Math.floor(Math.random()*jokePool.length);
  const selected=jokePool.splice(index,1)[0];
 
  try{
@@ -993,27 +793,18 @@ function nextJoke(){
  return jokes[selected];
 }
 
-// =============================
-// RASTGELE SKOR MOTORU
-// =============================
+// SKOR MOTORU
 
 function rand(min,max){
- return Math.floor(
-  Math.random()*(max-min+1)
- )+min;
+ return Math.floor(Math.random()*(max-min+1))+min;
 }
 
 function wait(ms){
- return new Promise(
-  resolve=>setTimeout(resolve,ms)
- );
+ return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
 function weighted(players,key){
-
- let r=Math.random()*players.reduce(
-  (sum,p)=>sum+p[key],0
- );
+ let r=Math.random()*players.reduce((s,p)=>s+p[key],0);
 
  for(const p of players){
   r-=p[key];
@@ -1024,10 +815,9 @@ function weighted(players,key){
 }
 
 function scoreRoll(isGS){
-
  const weights=isGS
-  ?[23,32,25,12,6,2]
-  :[47,31,14,5,2,1];
+ ?[23,32,25,12,6,2]
+ :[47,31,14,5,2,1];
 
  let r=Math.random()*100;
 
@@ -1039,33 +829,30 @@ function scoreRoll(isGS){
  return 1;
 }
 
-// =============================
-// GOL VE ASİST MOTORU
-// =============================
+// GOL VE ASİSTLER
+
+let matchEvents=[];
+let finalAek=0;
+let finalGs=0;
+let finalJoke="";
 
 function goalEvents(count,team,players){
-
  const events=[];
 
  for(let i=0;i<count;i++){
-
   const scorer=weighted(players,1);
-
   const penalty=Math.random()<.08;
   const noAssist=Math.random()<.10;
 
   const assist=penalty||noAssist
    ?null
-   :weighted(
-    players.filter(p=>p[0]!==scorer[0]),
-    2
-   );
+   :weighted(players.filter(p=>p[0]!==scorer[0]),2);
 
   events.push({
-   team:team,
+   team,
    scorer:scorer[0],
    assist:assist?assist[0]:null,
-   penalty:penalty,
+   penalty,
    minute:rand(3,90)
   });
  }
@@ -1075,97 +862,68 @@ function goalEvents(count,team,players){
 
 function renderGoals(aek,gs){
 
- const events=[
+ matchEvents=[
   ...goalEvents(aek,"AEK",AEK),
   ...goalEvents(gs,"GS",GS)
  ];
 
  const used=new Set();
 
- events.forEach(e=>{
-
+ matchEvents.forEach(e=>{
   while(used.has(e.minute)){
    e.minute=rand(3,90);
   }
-
   used.add(e.minute);
  });
 
- events.sort((a,b)=>a.minute-b.minute);
+ matchEvents.sort((a,b)=>a.minute-b.minute);
 
- $("goals").innerHTML=events.map(e=>`
-
+ $("goals").innerHTML=matchEvents.map(e=>`
   <div class="goal">
-
-   <div class="minute">
-    ${e.minute}'
-   </div>
-
+   <div class="minute">${e.minute}'</div>
    <div class="player">
-
-    <b>
-     ⚽ ${e.scorer}${e.penalty?" (P)":""}
-    </b>
-
-    <small>
-     ${e.assist
-      ?"Asist: "+e.assist
-      :e.penalty?"Penaltı":"Asistsiz gol"}
-    </small>
-
+    <b>⚽ ${e.scorer}${e.penalty?" (P)":""}</b>
+    <small>${e.assist
+     ?"Asist: "+e.assist
+     :e.penalty?"Penaltı":"Asistsiz gol"}</small>
    </div>
-
    <span class="tag ${e.team==="GS"?"gala":""}">
     ${e.team}
    </span>
-
   </div>
-
  `).join("");
 
  $("goalsBox").hidden=false;
 }
 
-// =============================
-// BAŞLAT / DURDUR
-// =============================
+// BAŞLAT VE DURDUR
 
 let state="idle";
 let spinTimer=null;
 let finished=false;
 let imageCache=null;
-let imageJob=null;
-let revision=0;
 
 const predict=$("predict");
 const aekScore=$("aekScore");
 const gsScore=$("gsScore");
 
 function toggleActions(enabled){
-
  ["preview","download","shareX","shareDM"]
- .forEach(id=>{
-  $(id).disabled=!enabled;
- });
-
+ .forEach(id=>$(id).disabled=!enabled);
 }
 
 function startSpin(){
 
  state="rolling";
  finished=false;
- revision++;
-
  imageCache=null;
- imageJob=null;
+ finalJoke="";
 
  playMusic();
-
  toggleActions(false);
 
  $("goalsBox").hidden=true;
  $("analysisBox").hidden=true;
-
  $("result").classList.remove("win");
 
  aekScore.classList.remove("locked");
@@ -1183,17 +941,14 @@ function startSpin(){
  gsScore.textContent=rand(1,6);
 
  spinTimer=setInterval(()=>{
-
   aekScore.textContent=rand(1,6);
   gsScore.textContent=rand(1,6);
-
  },65);
 }
 
 async function stopSpin(){
 
  state="stopping";
-
  clearInterval(spinTimer);
 
  predict.disabled=true;
@@ -1202,18 +957,12 @@ async function stopSpin(){
 
  $("result").textContent="SONUÇ BEKLENİYOR";
 
- // Sonuç, durdur butonuna basıldığında seçilir.
-
  const aek=scoreRoll(false);
  const gs=scoreRoll(true);
 
- // Önce AEK skoru yavaşlar.
-
  for(let i=0;i<14;i++){
-
   aekScore.textContent=rand(1,6);
   gsScore.textContent=rand(1,6);
-
   await wait(45+i*15);
  }
 
@@ -1221,12 +970,8 @@ async function stopSpin(){
  aekScore.textContent=aek;
  aekScore.classList.add("locked");
 
- // Ardından Galatasaray skoru yavaşlar.
-
  for(let i=0;i<12;i++){
-
   gsScore.textContent=rand(1,6);
-
   await wait(60+i*22);
  }
 
@@ -1234,17 +979,19 @@ async function stopSpin(){
  gsScore.textContent=gs;
  gsScore.classList.add("locked");
 
+ finalAek=aek;
+ finalGs=gs;
+
  renderGoals(aek,gs);
 
  if(gs>aek){
 
-  $("result").textContent=
-   "🇹🇷 GALATASARAY GALİBİYETİ";
-
+  $("result").textContent="🇹🇷 GALATASARAY GALİBİYETİ";
   $("result").classList.add("win");
 
-  $("analysis").textContent=nextJoke();
+  finalJoke=nextJoke();
 
+  $("analysis").textContent=finalJoke;
   $("analysisBox").hidden=false;
 
   confetti();
@@ -1252,92 +999,71 @@ async function stopSpin(){
  }else if(aek>gs){
 
   $("result").textContent="AEK GALİBİYETİ";
-
   $("analysisBox").hidden=true;
 
  }else{
 
   $("result").textContent="BERABERLİK";
-
   $("analysisBox").hidden=true;
+
  }
 
  finished=true;
- state="idle";
 
+ // Görseli önceden oluştur.
+ try{
+  await createPoster();
+ }catch(e){
+  console.warn(e);
+ }
+
+ state="idle";
  predict.disabled=false;
  predict.textContent="↻ YENİ TAHMİN";
 
  toggleActions(true);
-
- makeImage().catch(()=>{});
 }
 
 predict.onclick=()=>{
-
- if(state==="idle"){
-  startSpin();
- }else if(state==="rolling"){
-  stopSpin();
- }
-
+ if(state==="idle")startSpin();
+ else if(state==="rolling")stopSpin();
 };
 
-// =============================
-// GALİBİYET KONFETİSİ
-// =============================
+// KONFETİ
 
 function confetti(){
-
  for(let i=0;i<65;i++){
-
   const el=document.createElement("div");
-
   el.className="confetti";
-
   el.style.left=rand(0,100)+"vw";
-
   el.style.background=[
-   "#b00028",
-   "#e7b63a",
-   "#ffd86b"
+   "#b00028","#e7b63a","#ffd86b"
   ][i%3];
-
-  el.style.animationDelay=
-   Math.random()*.7+"s";
-
+  el.style.animationDelay=Math.random()*.7+"s";
   document.body.appendChild(el);
-
   setTimeout(()=>el.remove(),4000);
  }
 }
 
-// =============================
-// BİLDİRİMLER
-// =============================
+// BİLDİRİM
 
 let toastTimer;
 
 function toast(message){
-
  clearTimeout(toastTimer);
-
  $("toast").textContent=message;
-
  $("toast").hidden=false;
-
  toastTimer=setTimeout(()=>{
-
   $("toast").hidden=true;
-
- },6500);
+ },7000);
 }
 
-// =============================
-// PNG GÖRSEL OLUŞTURMA
-// =============================
+// ==================================
+// YENİ 4:3 HD AFİŞ MOTORU
+// 1600 x 1200 PİKSEL
+// ==================================
 
-async function makeImage(){
+async function createPoster(){
 
  if(!finished){
   throw new Error("Önce skor tahmini oluştur.");
@@ -1345,139 +1071,352 @@ async function makeImage(){
 
  if(imageCache)return imageCache;
 
- if(imageJob)return imageJob;
-
- const currentRevision=revision;
-
- const job=(async()=>{
-
-  if(typeof html2canvas==="undefined"){
-   throw new Error(
-    "Görsel oluşturma kütüphanesi yüklenemedi."
-   );
-  }
-
-  if(document.fonts){
-   await document.fonts.ready;
-  }
-
-  const canvas=await html2canvas(
-   $("poster"),{
-
-    scale:2,
-    backgroundColor:"#ffffff",
-    useCORS:true,
-    logging:false,
-
-    onclone:doc=>{
-
-     const flag=doc.getElementById("flag");
-
-     flag.innerHTML=flagSVG;
-     flag.style.animation="none";
-     flag.style.transform="none";
-
-     doc.querySelectorAll(".score")
-     .forEach(el=>{
-      el.style.animation="none";
-      el.style.transform="none";
-      el.style.filter="none";
-     });
-
-    }
-
-   }
-  );
-
-  return await new Promise(
-   (resolve,reject)=>{
-
-    canvas.toBlob(blob=>{
-
-     if(blob){
-      resolve(blob);
-     }else{
-      reject(
-       new Error("Görsel oluşturulamadı.")
-      );
-     }
-
-    },"image/png");
-
-   }
-  );
-
- })();
-
- imageJob=job;
-
- try{
-
-  const blob=await job;
-
-  if(revision!==currentRevision){
-   throw new Error("Yeni tahmin oluşturuldu.");
-  }
-
-  if(finished){
-   imageCache=blob;
-  }
-
-  return blob;
-
- }finally{
-
-  if(imageJob===job){
-   imageJob=null;
-  }
-
+ if(document.fonts){
+  await document.fonts.ready;
  }
 
+ const canvas=document.createElement("canvas");
+
+ canvas.width=1600;
+ canvas.height=1200;
+
+ const ctx=canvas.getContext("2d");
+
+ const gold="#b78a2d";
+ const dark="#292119";
+ const red="#b00028";
+
+ function rounded(x,y,w,h,r,fill,stroke){
+
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+
+  if(fill){
+   ctx.fillStyle=fill;
+   ctx.fill();
+  }
+
+  if(stroke){
+   ctx.strokeStyle=stroke;
+   ctx.lineWidth=2;
+   ctx.stroke();
+  }
+ }
+
+ function text(str,x,y,size,color,weight=700,align="left"){
+  ctx.font=`${weight} ${size}px Inter,Arial,sans-serif`;
+  ctx.fillStyle=color;
+  ctx.textAlign=align;
+  ctx.textBaseline="middle";
+  ctx.fillText(str,x,y);
+ }
+
+ function fitText(str,x,y,maxWidth,size,color,weight=700,align="left"){
+  let fontSize=size;
+
+  do{
+   ctx.font=`${weight} ${fontSize}px Inter,Arial,sans-serif`;
+   if(ctx.measureText(str).width<=maxWidth)break;
+   fontSize--;
+  }while(fontSize>12);
+
+  text(str,x,y,fontSize,color,weight,align);
+ }
+
+ function wrapText(str,maxWidth,size,weight=700){
+  ctx.font=`${weight} ${size}px Inter,Arial,sans-serif`;
+
+  const words=str.split(/\s+/);
+  const lines=[];
+  let line="";
+
+  words.forEach(word=>{
+   const test=line?line+" "+word:word;
+
+   if(ctx.measureText(test).width>maxWidth&&line){
+    lines.push(line);
+    line=word;
+   }else{
+    line=test;
+   }
+  });
+
+  if(line)lines.push(line);
+  return lines;
+ }
+
+ function star(cx,cy,r,color){
+
+  ctx.beginPath();
+
+  for(let i=0;i<10;i++){
+   const angle=-Math.PI/2+i*Math.PI/5;
+   const radius=i%2===0?r:r*.382;
+
+   const x=cx+Math.cos(angle)*radius;
+   const y=cy+Math.sin(angle)*radius;
+
+   if(i===0)ctx.moveTo(x,y);
+   else ctx.lineTo(x,y);
+  }
+
+  ctx.closePath();
+  ctx.fillStyle=color;
+  ctx.fill();
+ }
+
+ // ARKA PLAN
+
+ const bg=ctx.createLinearGradient(0,0,1600,1200);
+ bg.addColorStop(0,"#fffaf0");
+ bg.addColorStop(.5,"#ffffff");
+ bg.addColorStop(1,"#fff3d6");
+
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,1600,1200);
+
+ // GOLD ÇERÇEVE
+
+ const metal=ctx.createLinearGradient(0,0,1600,1200);
+
+ metal.addColorStop(0,"#89601c");
+ metal.addColorStop(.25,"#f4d98c");
+ metal.addColorStop(.5,"#ad7d24");
+ metal.addColorStop(.75,"#ffe5a0");
+ metal.addColorStop(1,"#95661c");
+
+ rounded(20,20,1560,1160,32,null,metal);
+
+ ctx.lineWidth=5;
+ ctx.strokeStyle=metal;
+ ctx.strokeRect(33,33,1534,1134);
+
+ // TÜRK BAYRAĞI
+ // Harici GIF yerine PNG'de vektörel bayrak.
+
+ ctx.save();
+
+ rounded(65,65,180,120,8,"#E30A17");
+
+ ctx.fillStyle="white";
+ ctx.beginPath();
+ ctx.arc(125,125,30,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#E30A17";
+ ctx.beginPath();
+ ctx.arc(132.5,125,24,0,Math.PI*2);
+ ctx.fill();
+
+ star(169,125,15,"white");
+
+ const cloth=ctx.createLinearGradient(65,0,245,0);
+ cloth.addColorStop(0,"rgba(0,0,0,.12)");
+ cloth.addColorStop(.3,"rgba(255,255,255,.12)");
+ cloth.addColorStop(.6,"rgba(0,0,0,.12)");
+ cloth.addColorStop(1,"rgba(255,255,255,.08)");
+
+ rounded(65,65,180,120,8,cloth);
+
+ ctx.restore();
+
+ // BAŞLIK
+
+ text("WEAREGALA",800,82,25,gold,900,"center");
+
+ text("MAÇ TAHMİNİ",800,133,53,dark,900,"center");
+
+ text("UEFA ŞAMPİYONLAR LİGİ",800,181,21,"#8e7851",700,"center");
+
+ for(let i=0;i<5;i++){
+  star(1350+i*36,100,15,gold);
+ }
+
+ text("HEDEFİMİZ",1422,145,19,gold,800,"center");
+ text("AVRUPA",1422,170,23,red,900,"center");
+
+ // SKOR TABELASI
+
+ rounded(65,220,1470,225,25,"#ffffff","#dfc58a");
+
+ rounded(90,242,665,180,20,"#fffaf0","#e9d5a2");
+ rounded(845,242,665,180,20,"#fff5f5","#ead1d6");
+
+ text("AEK",422,280,34,"#88651c",900,"center");
+ text("GALATASARAY",1178,280,34,red,900,"center");
+
+ text(String(finalAek),422,360,108,"#a77b29",900,"center");
+ text(String(finalGs),1178,360,108,red,900,"center");
+
+ text("–",800,350,60,gold,900,"center");
+
+ const win=finalGs>finalAek;
+
+ const resultText=win
+  ?"GALATASARAY GALİBİYETİ"
+  :finalAek>finalGs
+  ?"AEK GALİBİYETİ"
+  :"BERABERLİK";
+
+ rounded(65,460,1470,56,14,win?red:"#f3e5c4");
+
+ text(resultText,800,488,25,win?"white":"#8b641c",900,"center");
+
+ // GOLLER İKİ AYRI SÜTUN
+
+ const hasAnalysis=win&&finalJoke.length>0;
+
+ const goalsTop=535;
+ const goalsHeight=hasAnalysis?430:560;
+
+ const colWidth=720;
+
+ function drawTeamGoals(team,x,title,color){
+
+  rounded(x,goalsTop,colWidth,goalsHeight,20,"#ffffff","#e2cda0");
+
+  rounded(x+14,goalsTop+14,colWidth-28,45,10,
+   team==="GS"?"#fff0f2":"#f9edcc");
+
+  text(title,x+30,goalsTop+37,24,color,900);
+
+  const events=matchEvents.filter(e=>e.team===team);
+
+  // En fazla 6 gol, her biri kendi satırında.
+  const rowHeight=Math.min(
+   79,
+   (goalsHeight-78)/Math.max(events.length,1)
+  );
+
+  events.forEach((e,i)=>{
+
+   const y=goalsTop+70+i*rowHeight;
+
+   if(i%2===0){
+    rounded(x+15,y,colWidth-30,rowHeight-4,9,"#fcfaf5");
+   }
+
+   text(e.minute+"'",x+32,y+rowHeight*.34,25,gold,900);
+
+   // Gol işareti
+   ctx.beginPath();
+   ctx.arc(x+115,y+rowHeight*.34,9,0,Math.PI*2);
+   ctx.fillStyle=color;
+   ctx.fill();
+
+   fitText(
+    e.scorer+(e.penalty?" (P)":""),
+    x+140,
+    y+rowHeight*.32,
+    colWidth-170,
+    26,
+    dark,
+    800
+   );
+
+   const assistText=e.assist
+    ?"Asist: "+e.assist
+    :e.penalty?"Penaltı":"Asistsiz gol";
+
+   fitText(
+    assistText,
+    x+140,
+    y+rowHeight*.72,
+    colWidth-170,
+    20,
+    "#8d806a",
+    600
+   );
+  });
+ }
+
+ drawTeamGoals("AEK",65,"AEK • GOLLER","#94701f");
+ drawTeamGoals("GS",815,"GALATASARAY • GOLLER",red);
+
+ // MİZAH VE MAÇ ANALİZİ
+
+ if(hasAnalysis){
+
+  rounded(65,980,1470,145,18,"#fff4d5","#d7b45e");
+
+  text("MAÇ ANALİZİ",92,1009,23,gold,900);
+
+  const cleanJoke=finalJoke.replace(/🇹🇷/g,"").trim();
+
+  let fontSize=32;
+  let lines=wrapText(cleanJoke,1400,fontSize,800);
+
+  while(lines.length*fontSize*1.2>84&&fontSize>18){
+   fontSize--;
+   lines=wrapText(cleanJoke,1400,fontSize,800);
+  }
+
+  const lineHeight=fontSize*1.2;
+
+  lines.forEach((line,i)=>{
+   text(
+    line,
+    800,
+    1042+i*lineHeight,
+    fontSize,
+    "#65451a",
+    800,
+    "center"
+   );
+  });
+ }
+
+ // ALT İMZA
+
+ text(
+  "WEAREGALA  •  HEDEFİMİZ AVRUPA  •  SKOR SİMÜLASYONU",
+  800,1150,19,gold,900,"center"
+ );
+
+ // PNG DOSYASI
+
+ imageCache=await new Promise((resolve,reject)=>{
+  canvas.toBlob(blob=>{
+   if(blob)resolve(blob);
+   else reject(new Error("Görsel oluşturulamadı."));
+  },"image/png");
+ });
+
+ return imageCache;
 }
 
-// =============================
 // GÖRSEL İNDİRME
-// =============================
 
 async function downloadImage(){
 
  try{
 
-  const blob=await makeImage();
-
+  const blob=await createPoster();
   const url=URL.createObjectURL(blob);
-
   const a=document.createElement("a");
 
   a.href=url;
-
-  a.download=
-   "WeAreGala-AEK-Galatasaray-"+
-   aekScore.textContent+"-"+
-   gsScore.textContent+".png";
+  a.download=`WeAreGala-${finalAek}-${finalGs}-4x3.png`;
 
   document.body.appendChild(a);
-
   a.click();
   a.remove();
 
-  setTimeout(()=>{
-   URL.revokeObjectURL(url);
-  },10000);
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
 
-  toast("Tahmin görseli indirmeye hazır.");
+  toast("1600 × 1200 HD görsel indirmeye hazır.");
 
  }catch(e){
-
   toast(e.message);
-
  }
-
 }
 
-// =============================
 // EKRAN GÖRÜNTÜSÜ
-// =============================
 
 let previewURL=null;
 
@@ -1485,7 +1424,7 @@ $("preview").onclick=async()=>{
 
  try{
 
-  const blob=await makeImage();
+  const blob=await createPoster();
 
   if(previewURL){
    URL.revokeObjectURL(previewURL);
@@ -1494,80 +1433,57 @@ $("preview").onclick=async()=>{
   previewURL=URL.createObjectURL(blob);
 
   $("previewImage").src=previewURL;
-
   $("modal").hidden=false;
 
  }catch(e){
-
   toast(e.message);
-
  }
-
 };
 
 $("close").onclick=()=>{
-
  $("modal").hidden=true;
-
 };
 
 $("modal").onclick=e=>{
-
  if(e.target===$("modal")){
   $("modal").hidden=true;
  }
-
 };
 
 $("download").onclick=downloadImage;
-
 $("modalSave").onclick=downloadImage;
 
-// =============================
-// X VE DM GÖRSEL PAYLAŞIMI
-// =============================
+// X VE DM PAYLAŞIMI
 
 async function shareImage(mode){
 
  try{
 
-  const blob=await makeImage();
+  const blob=await createPoster();
 
   const file=new File(
    [blob],
-   "WeAreGala-Tahmin.png",
+   `WeAreGala-${finalAek}-${finalGs}.png`,
    {type:"image/png"}
   );
 
   if(
-   navigator.share &&
-   navigator.canShare &&
+   navigator.share&&
+   navigator.canShare&&
    navigator.canShare({files:[file]})
   ){
 
    try{
-
-    await navigator.share({
-     files:[file]
-    });
-
+    await navigator.share({files:[file]});
     return;
-
-   }catch(error){
-
-    if(error.name==="AbortError"){
-     return;
-    }
-
+   }catch(e){
+    if(e.name==="AbortError")return;
    }
-
   }
 
   await downloadImage();
 
-  toast(
-   "Görseli indirip X üzerinden paylaşabilirsin."
-  );
+  toast("4:3 görseli X üzerinden ekleyebilirsin.");
 
   const a=document.createElement("a");
 
@@ -1576,7 +1492,6 @@ async function shareImage(mode){
    :"https://x.com/compose/post";
 
   a.target="_blank";
-
   a.rel="noopener noreferrer";
 
   a.textContent=mode==="dm"
@@ -1586,28 +1501,15 @@ async function shareImage(mode){
   a.style.color="#ffe5a0";
   a.style.fontWeight="bold";
 
-  $("toast").appendChild(
-   document.createElement("br")
-  );
-
+  $("toast").appendChild(document.createElement("br"));
   $("toast").appendChild(a);
 
  }catch(e){
-
-  if(e.name!=="AbortError"){
-
-   toast(
-    "Paylaşım açılamadı. Görseli indirebilirsin."
-   );
-
-  }
-
+  toast("Paylaşım açılamadı. Görseli indirebilirsin.");
  }
-
 }
 
 $("shareX").onclick=()=>shareImage("x");
-
 $("shareDM").onclick=()=>shareImage("dm");
 
 </script>
