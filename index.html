@@ -7,13 +7,11 @@
 <meta name="theme-color" content="#ffffff">
 <title>WeAreGala | Tahmin</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-
 <style>
 *{
- box-sizing:border-box;
  margin:0;
  padding:0;
+ box-sizing:border-box;
  -webkit-tap-highlight-color:transparent;
 }
 
@@ -28,7 +26,7 @@ body{
  background:#fff;
  color:var(--dark);
  min-height:100vh;
- font-family:Inter,Arial,sans-serif;
+ font-family:Arial,Helvetica,sans-serif;
 }
 
 button{font:inherit;cursor:pointer}
@@ -48,7 +46,7 @@ button{font:inherit;cursor:pointer}
 }
 
 .brand{
- font-size:26px;
+ font-size:27px;
  font-weight:900;
  letter-spacing:-1.5px;
  color:var(--gold);
@@ -70,7 +68,9 @@ button{font:inherit;cursor:pointer}
  padding:25px 15px;
  border:1px solid var(--line);
  border-radius:28px;
- background:radial-gradient(ellipse at top,#fff0c9,transparent 50%),linear-gradient(145deg,#fff,#fffaf0);
+ background:
+ radial-gradient(ellipse at top,#fff0c9,transparent 50%),
+ linear-gradient(145deg,#fff,#fffaf0);
  box-shadow:0 15px 40px #b78a2d19;
 }
 
@@ -96,8 +96,12 @@ button{font:inherit;cursor:pointer}
 }
 
 @keyframes wave{
- 0%,100%{transform:perspective(300px) rotateY(-12deg) skewY(-3deg)}
- 50%{transform:perspective(300px) rotateY(14deg) skewY(3deg)}
+ 0%,100%{
+  transform:perspective(300px) rotateY(-12deg) skewY(-3deg)
+ }
+ 50%{
+  transform:perspective(300px) rotateY(14deg) skewY(3deg)
+ }
 }
 
 .eyebrow{
@@ -159,11 +163,11 @@ h1{
 .gs .teamname{color:var(--red)}
 
 .score{
- font-family:Orbitron,Arial,sans-serif;
  font-size:clamp(65px,16vw,110px);
  line-height:1.5;
  color:#a77b29;
  font-weight:900;
+ font-variant-numeric:tabular-nums;
 }
 
 .gs .score{color:var(--red)}
@@ -342,6 +346,14 @@ h1{
 button:disabled{opacity:.4}
 button:active:not(:disabled){transform:scale(.97)}
 
+.imageInfo{
+ text-align:center;
+ color:#8d7850;
+ font-size:11px;
+ font-weight:700;
+ margin-top:15px;
+}
+
 .toast{
  position:fixed;
  bottom:25px;
@@ -398,6 +410,21 @@ button:active:not(:disabled){transform:scale(.97)}
  margin:10px;
 }
 
+.shareTitle{
+ text-align:center;
+ font-size:19px;
+ margin:15px 0;
+ color:#987021;
+}
+
+.shareText{
+ text-align:center;
+ color:#75654c;
+ font-size:13px;
+ line-height:1.7;
+ margin:12px;
+}
+
 .confetti{
  position:fixed;
  top:-20px;
@@ -409,7 +436,10 @@ button:active:not(:disabled){transform:scale(.97)}
 }
 
 @keyframes fall{
- to{transform:translateY(110vh) rotate(800deg);opacity:0}
+ to{
+  transform:translateY(110vh) rotate(800deg);
+  opacity:0
+ }
 }
 
 #intro{
@@ -504,7 +534,7 @@ src="https://www.mp3indirdur.info/mp3/indirdurArsiv333/Kirac/Turk-Marslari/Kirac
  <div class="top">
   <div class="brand">WeAre<span>Gala.</span></div>
   <button class="sound" id="sound"
-   aria-label="Müzik aç veya kapat">♫</button>
+   aria-label="Müziği aç veya kapat">♫</button>
  </div>
 
  <div class="poster">
@@ -553,7 +583,9 @@ src="https://www.mp3indirdur.info/mp3/indirdurArsiv333/Kirac/Turk-Marslari/Kirac
   </div>
 
   <div class="footer">WEAREGALA</div>
-  <div class="note">Hedefimiz Avrupa • Eğlence amaçlı skor simülasyonu</div>
+  <div class="note">
+   Hedefimiz Avrupa • Eğlence amaçlı skor simülasyonu
+  </div>
 
  </div>
 
@@ -580,29 +612,74 @@ src="https://www.mp3indirdur.info/mp3/indirdurArsiv333/Kirac/Turk-Marslari/Kirac
   </button>
 
  </div>
+
+ <div class="imageInfo" id="imageInfo" hidden></div>
+
 </div>
 
 <div class="toast" id="toast" hidden></div>
 
 <div class="modal" id="modal" hidden>
  <div class="modalbox">
+
   <img id="previewImage" alt="4:3 tahmin afişi">
-  <div class="previewLabel">
-   4:3 • 1600 × 1200 HD
+
+  <div class="previewLabel" id="previewLabel">
+   4:3 • 1200 × 900 HD
   </div>
+
   <button class="btn primary" id="modalSave">
    GÖRSELİ İNDİR
   </button>
-  <button class="btn" id="close">KAPAT</button>
+
+  <button class="btn" id="close">
+   KAPAT
+  </button>
+
+ </div>
+</div>
+
+<div class="modal" id="shareModal" hidden>
+
+ <div class="modalbox">
+
+  <h2 class="shareTitle">GÖRSELİ PAYLAŞ</h2>
+
+  <img id="sharePreview" alt="Paylaşılacak tahmin">
+
+  <div class="shareText" id="shareText">
+   Görsel hazır. Paylaşmak istediğin yöntemi seç.
+  </div>
+
+  <button class="btn primary" id="nativeShare">
+   TELEFON İLE PAYLAŞ
+  </button>
+
+  <button class="btn" id="shareDownload">
+   GÖRSELİ TELEFONA İNDİR
+  </button>
+
+  <button class="btn x" id="openX">
+   𝕏 X UYGULAMASINI AÇ
+  </button>
+
+  <button class="btn" id="closeShare">
+   KAPAT
+  </button>
+
  </div>
 </div>
 
 <script>
+
 const $=id=>document.getElementById(id);
 
+// ==============================
 // MÜZİK
+// ==============================
 
 const music=$("music");
+
 music.volume=.55;
 
 let muted=false;
@@ -616,11 +693,14 @@ function playMusic(){
 playMusic();
 
 document.addEventListener("pointerdown",e=>{
- if(!e.target.closest("#sound"))playMusic();
+ if(!e.target.closest("#sound")){
+  playMusic();
+ }
 });
 
 $("sound").onclick=()=>{
  muted=!muted;
+
  if(muted){
   music.pause();
   $("sound").textContent="🔇";
@@ -630,17 +710,28 @@ $("sound").onclick=()=>{
  }
 };
 
+// ==============================
 // TÜRK BAYRAĞI
+// ==============================
 
 const flagSVG=`
 <svg xmlns="http://www.w3.org/2000/svg"
 viewBox="0 0 120 80">
+<defs>
+<linearGradient id="cloth">
+<stop offset="0" stop-color="#000" stop-opacity=".15"/>
+<stop offset=".3" stop-color="#fff" stop-opacity=".12"/>
+<stop offset=".6" stop-color="#000" stop-opacity=".15"/>
+<stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+</linearGradient>
+</defs>
 <rect width="120" height="80" fill="#E30A17"/>
 <circle cx="40" cy="40" r="20" fill="white"/>
 <circle cx="45" cy="40" r="16" fill="#E30A17"/>
 <polygon fill="white"
-points="61.7,40 76.8,35.1 67.5,47.9
-67.5,32.1 76.8,44.9"/>
+points="61.7,40 75.3,35.6 66.9,47.1
+66.9,32.9 75.3,44.4"/>
+<rect width="120" height="80" fill="url(#cloth)"/>
 </svg>`;
 
 $("flag").innerHTML=flagSVG;
@@ -655,9 +746,17 @@ flagImage.onload=()=>{
  $("flag").classList.remove("fallback");
 };
 
-flagImage.src="https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Turkey.gif";
+flagImage.onerror=()=>{
+ $("flag").innerHTML=flagSVG;
+ $("flag").classList.add("fallback");
+};
 
-// OYUNCU HAVUZLARI
+flagImage.src=
+"https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Turkey.gif";
+
+// ==============================
+// OYUNCULAR
+// ==============================
 
 const GS=[
  ["Barış Alper Yılmaz",25,15],
@@ -697,9 +796,12 @@ const AEK=[
  ["Stavros Pilios",4,9]
 ];
 
-// 30 MİZAHİ MAÇ ANALİZİ
+// ==============================
+// 30 MİZAHİ YORUM
+// ==============================
 
 const jokes = [
+
  "Ege'de yüzme bilmek yetmedi! AEK, Aslan'ın gol yağmurunda sırılsıklam oldu. 🇹🇷",
 
  "Atina'dan İstanbul'a selam söylediler, Galatasaray cevabı skor tabelasında verdi!",
@@ -759,11 +861,13 @@ const jokes = [
  "Atina'da tarihi eserleri koruma altına aldılar. AEK savunmasını korumayı unutmuşlar!",
 
  "Ege'nin karşısına selam, AEK'ye futbol dersi! Aslan geldi, gördü, kazandı. 🇹🇷"
+
 ];
 
 let jokePool=[];
 
 try{
+
  const saved=JSON.parse(
   localStorage.getItem("wearegala_jokes_v2")||"[]"
  );
@@ -773,14 +877,17 @@ try{
    Number.isInteger(i)&&i>=0&&i<jokes.length
   ))];
  }
+
 }catch(e){}
 
 function nextJoke(){
+
  if(!jokePool.length){
   jokePool=jokes.map((_,i)=>i);
  }
 
  const index=Math.floor(Math.random()*jokePool.length);
+
  const selected=jokePool.splice(index,1)[0];
 
  try{
@@ -793,7 +900,9 @@ function nextJoke(){
  return jokes[selected];
 }
 
+// ==============================
 // SKOR MOTORU
+// ==============================
 
 function rand(min,max){
  return Math.floor(Math.random()*(max-min+1))+min;
@@ -804,6 +913,7 @@ function wait(ms){
 }
 
 function weighted(players,key){
+
  let r=Math.random()*players.reduce((s,p)=>s+p[key],0);
 
  for(const p of players){
@@ -815,6 +925,7 @@ function weighted(players,key){
 }
 
 function scoreRoll(isGS){
+
  const weights=isGS
  ?[23,32,25,12,6,2]
  :[47,31,14,5,2,1];
@@ -829,7 +940,9 @@ function scoreRoll(isGS){
  return 1;
 }
 
+// ==============================
 // GOL VE ASİSTLER
+// ==============================
 
 let matchEvents=[];
 let finalAek=0;
@@ -837,16 +950,21 @@ let finalGs=0;
 let finalJoke="";
 
 function goalEvents(count,team,players){
+
  const events=[];
 
  for(let i=0;i<count;i++){
+
   const scorer=weighted(players,1);
+
   const penalty=Math.random()<.08;
   const noAssist=Math.random()<.10;
 
   const assist=penalty||noAssist
    ?null
-   :weighted(players.filter(p=>p[0]!==scorer[0]),2);
+   :weighted(
+    players.filter(p=>p[0]!==scorer[0]),2
+   );
 
   events.push({
    team,
@@ -870,60 +988,111 @@ function renderGoals(aek,gs){
  const used=new Set();
 
  matchEvents.forEach(e=>{
+
   while(used.has(e.minute)){
    e.minute=rand(3,90);
   }
+
   used.add(e.minute);
+
  });
 
  matchEvents.sort((a,b)=>a.minute-b.minute);
 
  $("goals").innerHTML=matchEvents.map(e=>`
+
   <div class="goal">
+
    <div class="minute">${e.minute}'</div>
+
    <div class="player">
+
     <b>⚽ ${e.scorer}${e.penalty?" (P)":""}</b>
-    <small>${e.assist
-     ?"Asist: "+e.assist
-     :e.penalty?"Penaltı":"Asistsiz gol"}</small>
+
+    <small>
+     ${e.assist
+      ?"Asist: "+e.assist
+      :e.penalty?"Penaltı":"Asistsiz gol"}
+    </small>
+
    </div>
+
    <span class="tag ${e.team==="GS"?"gala":""}">
     ${e.team}
    </span>
+
   </div>
+
  `).join("");
 
  $("goalsBox").hidden=false;
 }
 
+// ==============================
+// HAZIR GÖRSEL HAFIZASI
+// ==============================
+
+let readyBlob=null;
+let readyFile=null;
+let readyURL=null;
+let readyName="";
+let shareMode="x";
+let sharing=false;
+
+function clearImage(){
+
+ if(readyURL){
+  URL.revokeObjectURL(readyURL);
+ }
+
+ readyBlob=null;
+ readyFile=null;
+ readyURL=null;
+ readyName="";
+
+ $("imageInfo").hidden=true;
+
+ $("previewImage").removeAttribute("src");
+ $("sharePreview").removeAttribute("src");
+
+ $("modal").hidden=true;
+ $("shareModal").hidden=true;
+}
+
+function toggleActions(enabled){
+
+ ["preview","download","shareX","shareDM"]
+ .forEach(id=>{
+  $(id).disabled=!enabled;
+ });
+}
+
+// ==============================
 // BAŞLAT VE DURDUR
+// ==============================
 
 let state="idle";
 let spinTimer=null;
-let finished=false;
-let imageCache=null;
 
 const predict=$("predict");
 const aekScore=$("aekScore");
 const gsScore=$("gsScore");
 
-function toggleActions(enabled){
- ["preview","download","shareX","shareDM"]
- .forEach(id=>$(id).disabled=!enabled);
-}
-
 function startSpin(){
 
  state="rolling";
- finished=false;
- imageCache=null;
+
+ clearImage();
+
  finalJoke="";
 
  playMusic();
+
  toggleActions(false);
 
  $("goalsBox").hidden=true;
  $("analysisBox").hidden=true;
+
  $("result").classList.remove("win");
 
  aekScore.classList.remove("locked");
@@ -941,18 +1110,22 @@ function startSpin(){
  gsScore.textContent=rand(1,6);
 
  spinTimer=setInterval(()=>{
+
   aekScore.textContent=rand(1,6);
   gsScore.textContent=rand(1,6);
+
  },65);
 }
 
 async function stopSpin(){
 
  state="stopping";
+
  clearInterval(spinTimer);
 
  predict.disabled=true;
  predict.classList.remove("stop");
+
  predict.textContent="SKOR BELİRLENİYOR...";
 
  $("result").textContent="SONUÇ BEKLENİYOR";
@@ -961,8 +1134,10 @@ async function stopSpin(){
  const gs=scoreRoll(true);
 
  for(let i=0;i<14;i++){
+
   aekScore.textContent=rand(1,6);
   gsScore.textContent=rand(1,6);
+
   await wait(45+i*15);
  }
 
@@ -971,7 +1146,9 @@ async function stopSpin(){
  aekScore.classList.add("locked");
 
  for(let i=0;i<12;i++){
+
   gsScore.textContent=rand(1,6);
+
   await wait(60+i*22);
  }
 
@@ -986,7 +1163,9 @@ async function stopSpin(){
 
  if(gs>aek){
 
-  $("result").textContent="🇹🇷 GALATASARAY GALİBİYETİ";
+  $("result").textContent=
+   "🇹🇷 GALATASARAY GALİBİYETİ";
+
   $("result").classList.add("win");
 
   finalJoke=nextJoke();
@@ -1008,79 +1187,110 @@ async function stopSpin(){
 
  }
 
- finished=true;
+ predict.textContent="GÖRSEL HAZIRLANIYOR...";
 
- // Görseli önceden oluştur.
  try{
-  await createPoster();
+
+  // Görsel yalnızca bir defa hazırlanır.
+  // Paylaşım sırasında yeniden oluşturulmaz.
+
+  await prepareImage();
+
+  toggleActions(true);
+
  }catch(e){
-  console.warn(e);
+
+  toast("Görsel hazırlanamadı. Yeni tahmin deneyebilirsin.");
+
  }
 
  state="idle";
+
  predict.disabled=false;
  predict.textContent="↻ YENİ TAHMİN";
-
- toggleActions(true);
 }
 
 predict.onclick=()=>{
- if(state==="idle")startSpin();
- else if(state==="rolling")stopSpin();
+
+ if(state==="idle"){
+  startSpin();
+ }else if(state==="rolling"){
+  stopSpin();
+ }
+
 };
 
+// ==============================
 // KONFETİ
+// ==============================
 
 function confetti(){
+
  for(let i=0;i<65;i++){
+
   const el=document.createElement("div");
+
   el.className="confetti";
+
   el.style.left=rand(0,100)+"vw";
+
   el.style.background=[
-   "#b00028","#e7b63a","#ffd86b"
+   "#b00028",
+   "#e7b63a",
+   "#ffd86b"
   ][i%3];
+
   el.style.animationDelay=Math.random()*.7+"s";
+
   document.body.appendChild(el);
+
   setTimeout(()=>el.remove(),4000);
+
  }
 }
 
+// ==============================
 // BİLDİRİM
+// ==============================
 
 let toastTimer;
 
 function toast(message){
+
  clearTimeout(toastTimer);
+
  $("toast").textContent=message;
  $("toast").hidden=false;
+
  toastTimer=setTimeout(()=>{
+
   $("toast").hidden=true;
- },7000);
+
+ },5500);
 }
 
-// ==================================
-// YENİ 4:3 HD AFİŞ MOTORU
-// 1600 x 1200 PİKSEL
-// ==================================
+// ==============================
+// HAFİF 4:3 GÖRSEL MOTORU
+// 1200 x 900 JPEG
+// ==============================
 
-async function createPoster(){
-
- if(!finished){
-  throw new Error("Önce skor tahmini oluştur.");
- }
-
- if(imageCache)return imageCache;
-
- if(document.fonts){
-  await document.fonts.ready;
- }
+function createCanvas(){
 
  const canvas=document.createElement("canvas");
 
- canvas.width=1600;
- canvas.height=1200;
+ canvas.width=1200;
+ canvas.height=900;
 
  const ctx=canvas.getContext("2d");
+
+ if(!ctx){
+  throw new Error("Canvas desteklenmiyor.");
+ }
+
+ // Tasarım koordinatları 1600x1200.
+ // Çıktı 1200x900 olarak ölçeklenir.
+
+ ctx.scale(.75,.75);
 
  const gold="#b78a2d";
  const dark="#292119";
@@ -1089,11 +1299,13 @@ async function createPoster(){
  function rounded(x,y,w,h,r,fill,stroke){
 
   ctx.beginPath();
+
   ctx.moveTo(x+r,y);
   ctx.arcTo(x+w,y,x+w,y+h,r);
   ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r);
   ctx.arcTo(x,y,x+w,y,r);
+
   ctx.closePath();
 
   if(fill){
@@ -1108,54 +1320,81 @@ async function createPoster(){
   }
  }
 
- function text(str,x,y,size,color,weight=700,align="left"){
-  ctx.font=`${weight} ${size}px Inter,Arial,sans-serif`;
+ function text(
+  str,x,y,size,color,
+  weight=700,align="left"
+ ){
+
+  ctx.font=`${weight} ${size}px Arial, sans-serif`;
+
   ctx.fillStyle=color;
   ctx.textAlign=align;
   ctx.textBaseline="middle";
+
   ctx.fillText(str,x,y);
  }
 
- function fitText(str,x,y,maxWidth,size,color,weight=700,align="left"){
+ function fitText(
+  str,x,y,maxWidth,size,color,
+  weight=700,align="left"
+ ){
+
   let fontSize=size;
 
   do{
-   ctx.font=`${weight} ${fontSize}px Inter,Arial,sans-serif`;
-   if(ctx.measureText(str).width<=maxWidth)break;
+
+   ctx.font=`${weight} ${fontSize}px Arial,sans-serif`;
+
+   if(ctx.measureText(str).width<=maxWidth){
+    break;
+   }
+
    fontSize--;
+
   }while(fontSize>12);
 
   text(str,x,y,fontSize,color,weight,align);
  }
 
  function wrapText(str,maxWidth,size,weight=700){
-  ctx.font=`${weight} ${size}px Inter,Arial,sans-serif`;
+
+  ctx.font=`${weight} ${size}px Arial,sans-serif`;
 
   const words=str.split(/\s+/);
   const lines=[];
+
   let line="";
 
   words.forEach(word=>{
+
    const test=line?line+" "+word:word;
 
    if(ctx.measureText(test).width>maxWidth&&line){
+
     lines.push(line);
     line=word;
+
    }else{
+
     line=test;
+
    }
+
   });
 
   if(line)lines.push(line);
+
   return lines;
  }
 
- function star(cx,cy,r,color){
+ function star(cx,cy,r,color,rotation=-Math.PI/2){
 
   ctx.beginPath();
 
   for(let i=0;i<10;i++){
-   const angle=-Math.PI/2+i*Math.PI/5;
+
+   const angle=rotation+i*Math.PI/5;
+
    const radius=i%2===0?r:r*.382;
 
    const x=cx+Math.cos(angle)*radius;
@@ -1166,6 +1405,7 @@ async function createPoster(){
   }
 
   ctx.closePath();
+
   ctx.fillStyle=color;
   ctx.fill();
  }
@@ -1173,6 +1413,7 @@ async function createPoster(){
  // ARKA PLAN
 
  const bg=ctx.createLinearGradient(0,0,1600,1200);
+
  bg.addColorStop(0,"#fffaf0");
  bg.addColorStop(.5,"#ffffff");
  bg.addColorStop(1,"#fff3d6");
@@ -1194,28 +1435,29 @@ async function createPoster(){
 
  ctx.lineWidth=5;
  ctx.strokeStyle=metal;
+
  ctx.strokeRect(33,33,1534,1134);
 
  // TÜRK BAYRAĞI
- // Harici GIF yerine PNG'de vektörel bayrak.
-
- ctx.save();
 
  rounded(65,65,180,120,8,"#E30A17");
 
  ctx.fillStyle="white";
+
  ctx.beginPath();
  ctx.arc(125,125,30,0,Math.PI*2);
  ctx.fill();
 
  ctx.fillStyle="#E30A17";
+
  ctx.beginPath();
  ctx.arc(132.5,125,24,0,Math.PI*2);
  ctx.fill();
 
- star(169,125,15,"white");
+ star(172,125,15,"white",Math.PI);
 
  const cloth=ctx.createLinearGradient(65,0,245,0);
+
  cloth.addColorStop(0,"rgba(0,0,0,.12)");
  cloth.addColorStop(.3,"rgba(255,255,255,.12)");
  cloth.addColorStop(.6,"rgba(0,0,0,.12)");
@@ -1223,21 +1465,25 @@ async function createPoster(){
 
  rounded(65,65,180,120,8,cloth);
 
- ctx.restore();
-
  // BAŞLIK
 
  text("WEAREGALA",800,82,25,gold,900,"center");
 
  text("MAÇ TAHMİNİ",800,133,53,dark,900,"center");
 
- text("UEFA ŞAMPİYONLAR LİGİ",800,181,21,"#8e7851",700,"center");
+ text(
+  "UEFA ŞAMPİYONLAR LİGİ",
+  800,181,21,"#8e7851",700,"center"
+ );
 
  for(let i=0;i<5;i++){
+
   star(1350+i*36,100,15,gold);
+
  }
 
  text("HEDEFİMİZ",1422,145,19,gold,800,"center");
+
  text("AVRUPA",1422,170,23,red,900,"center");
 
  // SKOR TABELASI
@@ -1245,12 +1491,15 @@ async function createPoster(){
  rounded(65,220,1470,225,25,"#ffffff","#dfc58a");
 
  rounded(90,242,665,180,20,"#fffaf0","#e9d5a2");
+
  rounded(845,242,665,180,20,"#fff5f5","#ead1d6");
 
  text("AEK",422,280,34,"#88651c",900,"center");
+
  text("GALATASARAY",1178,280,34,red,900,"center");
 
  text(String(finalAek),422,360,108,"#a77b29",900,"center");
+
  text(String(finalGs),1178,360,108,red,900,"center");
 
  text("–",800,350,60,gold,900,"center");
@@ -1265,29 +1514,39 @@ async function createPoster(){
 
  rounded(65,460,1470,56,14,win?red:"#f3e5c4");
 
- text(resultText,800,488,25,win?"white":"#8b641c",900,"center");
+ text(
+  resultText,
+  800,488,25,
+  win?"white":"#8b641c",
+  900,"center"
+ );
 
- // GOLLER İKİ AYRI SÜTUN
+ // GOLLER VE ASİSTLER
 
  const hasAnalysis=win&&finalJoke.length>0;
 
  const goalsTop=535;
+
  const goalsHeight=hasAnalysis?430:560;
 
  const colWidth=720;
 
  function drawTeamGoals(team,x,title,color){
 
-  rounded(x,goalsTop,colWidth,goalsHeight,20,"#ffffff","#e2cda0");
+  rounded(
+   x,goalsTop,colWidth,goalsHeight,
+   20,"#ffffff","#e2cda0"
+  );
 
-  rounded(x+14,goalsTop+14,colWidth-28,45,10,
-   team==="GS"?"#fff0f2":"#f9edcc");
+  rounded(
+   x+14,goalsTop+14,colWidth-28,45,10,
+   team==="GS"?"#fff0f2":"#f9edcc"
+  );
 
   text(title,x+30,goalsTop+37,24,color,900);
 
   const events=matchEvents.filter(e=>e.team===team);
 
-  // En fazla 6 gol, her biri kendi satırında.
   const rowHeight=Math.min(
    79,
    (goalsHeight-78)/Math.max(events.length,1)
@@ -1298,14 +1557,27 @@ async function createPoster(){
    const y=goalsTop+70+i*rowHeight;
 
    if(i%2===0){
-    rounded(x+15,y,colWidth-30,rowHeight-4,9,"#fcfaf5");
+
+    rounded(
+     x+15,y,colWidth-30,rowHeight-4,
+     9,"#fcfaf5"
+    );
+
    }
 
-   text(e.minute+"'",x+32,y+rowHeight*.34,25,gold,900);
+   text(
+    e.minute+"'",
+    x+32,y+rowHeight*.34,
+    25,gold,900
+   );
 
-   // Gol işareti
    ctx.beginPath();
-   ctx.arc(x+115,y+rowHeight*.34,9,0,Math.PI*2);
+
+   ctx.arc(
+    x+115,y+rowHeight*.34,
+    9,0,Math.PI*2
+   );
+
    ctx.fillStyle=color;
    ctx.fill();
 
@@ -1314,9 +1586,7 @@ async function createPoster(){
     x+140,
     y+rowHeight*.32,
     colWidth-170,
-    26,
-    dark,
-    800
+    26,dark,800
    );
 
    const assistText=e.assist
@@ -1328,17 +1598,18 @@ async function createPoster(){
     x+140,
     y+rowHeight*.72,
     colWidth-170,
-    20,
-    "#8d806a",
-    600
+    20,"#8d806a",600
    );
+
   });
+
  }
 
  drawTeamGoals("AEK",65,"AEK • GOLLER","#94701f");
+
  drawTeamGoals("GS",815,"GALATASARAY • GOLLER",red);
 
- // MİZAH VE MAÇ ANALİZİ
+ // MİZAH
 
  if(hasAnalysis){
 
@@ -1349,16 +1620,23 @@ async function createPoster(){
   const cleanJoke=finalJoke.replace(/🇹🇷/g,"").trim();
 
   let fontSize=32;
+
   let lines=wrapText(cleanJoke,1400,fontSize,800);
 
-  while(lines.length*fontSize*1.2>84&&fontSize>18){
+  while(
+   lines.length*fontSize*1.2>84&&fontSize>18
+  ){
+
    fontSize--;
+
    lines=wrapText(cleanJoke,1400,fontSize,800);
+
   }
 
   const lineHeight=fontSize*1.2;
 
   lines.forEach((line,i)=>{
+
    text(
     line,
     800,
@@ -1368,149 +1646,381 @@ async function createPoster(){
     800,
     "center"
    );
+
   });
+
  }
 
  // ALT İMZA
 
  text(
-  "WEAREGALA  •  HEDEFİMİZ AVRUPA  •  SKOR SİMÜLASYONU",
+  "WEAREGALA • HEDEFİMİZ AVRUPA • SKOR SİMÜLASYONU",
   800,1150,19,gold,900,"center"
  );
 
- // PNG DOSYASI
-
- imageCache=await new Promise((resolve,reject)=>{
-  canvas.toBlob(blob=>{
-   if(blob)resolve(blob);
-   else reject(new Error("Görsel oluşturulamadı."));
-  },"image/png");
- });
-
- return imageCache;
+ return canvas;
 }
 
-// GÖRSEL İNDİRME
+// ==============================
+// JPEG SIKIŞTIRMA
+// ==============================
 
-async function downloadImage(){
+function encodeJPEG(canvas,quality){
 
- try{
+ return new Promise((resolve,reject)=>{
 
-  const blob=await createPoster();
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
+  let done=false;
 
-  a.href=url;
-  a.download=`WeAreGala-${finalAek}-${finalGs}-4x3.png`;
+  const timeout=setTimeout(()=>{
 
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+   if(!done){
+    done=true;
+    reject(new Error("Görsel oluşturma zaman aşımı."));
+   }
 
-  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  },8000);
 
-  toast("1600 × 1200 HD görsel indirmeye hazır.");
+  try{
 
- }catch(e){
-  toast(e.message);
- }
-}
+   canvas.toBlob(blob=>{
 
-// EKRAN GÖRÜNTÜSÜ
+    if(done)return;
 
-let previewURL=null;
+    done=true;
+    clearTimeout(timeout);
 
-$("preview").onclick=async()=>{
+    if(blob){
+     resolve(blob);
+    }else{
+     reject(new Error("JPEG oluşturulamadı."));
+    }
 
- try{
+   },"image/jpeg",quality);
 
-  const blob=await createPoster();
+  }catch(e){
 
-  if(previewURL){
-   URL.revokeObjectURL(previewURL);
+   done=true;
+   clearTimeout(timeout);
+   reject(e);
+
   }
 
-  previewURL=URL.createObjectURL(blob);
+ });
+}
 
-  $("previewImage").src=previewURL;
-  $("modal").hidden=false;
+async function prepareImage(){
 
- }catch(e){
-  toast(e.message);
+ const canvas=createCanvas();
+
+ let quality=.85;
+
+ let blob=await encodeJPEG(canvas,quality);
+
+ // Dosya büyükse otomatik hafiflet.
+
+ while(blob.size>220*1024&&quality>.55){
+
+  quality=Math.max(.55,quality-.08);
+
+  blob=await encodeJPEG(canvas,quality);
+
  }
+
+ readyBlob=blob;
+
+ readyName=
+  `WeAreGala-AEK-GS-${finalAek}-${finalGs}.jpg`;
+
+ if(typeof File==="function"){
+
+  try{
+
+   readyFile=new File(
+    [readyBlob],
+    readyName,
+    {type:"image/jpeg"}
+   );
+
+  }catch(e){
+   readyFile=null;
+  }
+
+ }
+
+ readyURL=URL.createObjectURL(readyBlob);
+
+ const kb=Math.max(
+  1,Math.round(readyBlob.size/1024)
+ );
+
+ $("imageInfo").textContent=
+  `✓ Görsel hazır • 1200 × 900 • JPEG • ${kb} KB`;
+
+ $("imageInfo").hidden=false;
+
+ $("previewLabel").textContent=
+  `4:3 • 1200 × 900 • ${kb} KB`;
+
+ // Canvas belleğini serbest bırak.
+
+ canvas.width=1;
+ canvas.height=1;
+}
+
+// ==============================
+// ANINDA GÖRSEL İNDİR
+// ==============================
+
+function downloadImage(){
+
+ if(!readyURL){
+
+  toast("Önce tahmin oluştur.");
+
+  return;
+ }
+
+ const a=document.createElement("a");
+
+ a.href=readyURL;
+ a.download=readyName;
+
+ document.body.appendChild(a);
+
+ a.click();
+ a.remove();
+
+ toast("JPEG görseli indirmeye hazır.");
+
+}
+
+// ==============================
+// EKRAN GÖRÜNTÜSÜ
+// ==============================
+
+$("preview").onclick=()=>{
+
+ if(!readyURL)return;
+
+ $("previewImage").src=readyURL;
+
+ $("modal").hidden=false;
 };
 
 $("close").onclick=()=>{
+
  $("modal").hidden=true;
+
 };
 
 $("modal").onclick=e=>{
+
  if(e.target===$("modal")){
   $("modal").hidden=true;
  }
+
 };
 
 $("download").onclick=downloadImage;
 $("modalSave").onclick=downloadImage;
 
-// X VE DM PAYLAŞIMI
+// ==============================
+// HIZLI PAYLAŞIM SİSTEMİ
+// ==============================
 
-async function shareImage(mode){
+function supportsFileShare(){
+
+ if(
+  !readyFile||
+  typeof navigator.share!=="function"||
+  typeof navigator.canShare!=="function"
+ ){
+  return false;
+ }
 
  try{
 
-  const blob=await createPoster();
-
-  const file=new File(
-   [blob],
-   `WeAreGala-${finalAek}-${finalGs}.png`,
-   {type:"image/png"}
-  );
-
-  if(
-   navigator.share&&
-   navigator.canShare&&
-   navigator.canShare({files:[file]})
-  ){
-
-   try{
-    await navigator.share({files:[file]});
-    return;
-   }catch(e){
-    if(e.name==="AbortError")return;
-   }
-  }
-
-  await downloadImage();
-
-  toast("4:3 görseli X üzerinden ekleyebilirsin.");
-
-  const a=document.createElement("a");
-
-  a.href=mode==="dm"
-   ?"https://x.com/messages"
-   :"https://x.com/compose/post";
-
-  a.target="_blank";
-  a.rel="noopener noreferrer";
-
-  a.textContent=mode==="dm"
-   ?"X DM'yi aç"
-   :"X gönderi ekranını aç";
-
-  a.style.color="#ffe5a0";
-  a.style.fontWeight="bold";
-
-  $("toast").appendChild(document.createElement("br"));
-  $("toast").appendChild(a);
+  return navigator.canShare({
+   files:[readyFile]
+  });
 
  }catch(e){
-  toast("Paylaşım açılamadı. Görseli indirebilirsin.");
+
+  return false;
+
  }
 }
 
-$("shareX").onclick=()=>shareImage("x");
-$("shareDM").onclick=()=>shareImage("dm");
+function openShare(mode){
+
+ if(!readyURL){
+
+  toast("Önce skor tahmini oluştur.");
+
+  return;
+ }
+
+ shareMode=mode;
+
+ $("sharePreview").src=readyURL;
+
+ const kb=Math.round(readyBlob.size/1024);
+
+ $("shareText").textContent=
+  `Görsel hazır • ${kb} KB • 4:3 JPEG`;
+
+ $("nativeShare").hidden=!supportsFileShare();
+
+ $("openX").textContent=mode==="dm"
+  ?"𝕏 DM EKRANINI AÇ"
+  :"𝕏 GÖNDERİ EKRANINI AÇ";
+
+ $("shareModal").hidden=false;
+
+}
+
+// Paylaşım tuşuna basıldığında
+// görsel yeniden oluşturulmaz.
+// Hazır File doğrudan gönderilir.
+
+function nativeShare(){
+
+ if(sharing)return;
+
+ if(!supportsFileShare()){
+
+  toast(
+   "Tarayıcı görsel paylaşımını desteklemiyor. İndirip X'e ekleyebilirsin."
+  );
+
+  return;
+ }
+
+ sharing=true;
+
+ const btn=$("nativeShare");
+
+ btn.disabled=true;
+
+ btn.textContent="PAYLAŞIM AÇILIYOR...";
+
+ let restored=false;
+
+ function restore(){
+
+  if(restored)return;
+
+  restored=true;
+
+  sharing=false;
+
+  btn.disabled=false;
+
+  btn.textContent="TELEFON İLE PAYLAŞ";
+
+ }
+
+ // Sistem paylaşım penceresi gecikirse
+ // arayüzün sürekli yüklenmede kalmasını önle.
+
+ const timer=setTimeout(()=>{
+
+  restore();
+
+  toast(
+   "Paylaşım gecikiyorsa görseli indirip X üzerinden ekleyebilirsin."
+  );
+
+ },8000);
+
+ try{
+
+  // ÖNEMLİ:
+  // Burada await, fetch veya canvas işlemi yok.
+
+  const sharePromise=navigator.share({
+
+   files:[readyFile]
+
+  });
+
+  Promise.resolve(sharePromise)
+
+  .then(()=>{
+
+   clearTimeout(timer);
+
+   restore();
+
+   $("shareModal").hidden=true;
+
+  })
+
+  .catch(error=>{
+
+   clearTimeout(timer);
+
+   restore();
+
+   if(error.name!=="AbortError"){
+
+    toast(
+     "Doğrudan paylaşım açılamadı. Görseli indirip X'e ekleyebilirsin."
+    );
+
+   }
+
+  });
+
+ }catch(e){
+
+  clearTimeout(timer);
+
+  restore();
+
+  toast("Görseli indirerek paylaşabilirsin.");
+
+ }
+
+}
+
+$("shareX").onclick=()=>openShare("x");
+
+$("shareDM").onclick=()=>openShare("dm");
+
+$("nativeShare").onclick=nativeShare;
+
+$("shareDownload").onclick=downloadImage;
+
+$("openX").onclick=()=>{
+
+ const url=shareMode==="dm"
+
+  ?"https://x.com/messages"
+
+  :"https://x.com/compose/post";
+
+ window.open(url,"_blank","noopener,noreferrer");
+
+ toast("İndirdiğin görseli X üzerinden ekleyebilirsin.");
+
+};
+
+$("closeShare").onclick=()=>{
+
+ $("shareModal").hidden=true;
+
+};
+
+$("shareModal").onclick=e=>{
+
+ if(e.target===$("shareModal")){
+
+  $("shareModal").hidden=true;
+
+ }
+
+};
 
 </script>
 </body>
